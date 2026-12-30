@@ -27,231 +27,484 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--text:#1f1f1f;--muted:#5f6368;--line:#e1e3e6;--blue:#0b57d0;--tab:#d3e3fd;--canvas:#f9fbfd}
+:root{
+  --ink:#14181f;--text:#3a414d;--muted:#66707f;--line:#e3e7ee;--canvas:#f4f6fa;--paper:#fff;
+  --blue:#1a5fd0;--blue-dark:#134aa8;--blue-soft:#eaf1fe;--tab:#d7e5fd;
+  --radius:14px;--shadow:0 1px 2px rgba(20,24,31,.05),0 8px 24px rgba(20,24,31,.06);
+  --head:112px;--side:288px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:15px/1.6 Arial,Helvetica,sans-serif;color:var(--text);background:var(--canvas);overflow-wrap:break-word}
-a{color:var(--blue)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-header{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
-header img{width:36px;height:36px}
+body{font:16px/1.7 Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--text);background:var(--canvas);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--blue-dark)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;height:var(--head);display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:12px;row-gap:6px;padding:0 18px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.docicon{width:28px;height:38px;flex:none}
 .title{flex:1;min-width:0;line-height:1.3}
-.title b{display:block;font-size:18px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.title small{color:var(--muted)}
-.btn{display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid #747775;background:#fff;color:var(--blue);font:700 14px/1.3 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#eef3fc}
+.title b{display:block;padding-left:8px;font-size:18px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menubar{display:flex;gap:2px;height:24px;overflow:hidden}
+.menubar a,.menubar button{padding:1px 8px;border:0;border-radius:6px;background:none;color:var(--text);font:inherit;font-size:13.5px;line-height:1.6;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.menubar a:hover,.menubar button:hover{background:var(--blue-soft);color:var(--blue-dark)}
+.avatar{width:36px;height:36px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+header .toggle{display:none}
+.toolbar{flex:0 0 100%;display:flex;align-items:center;gap:4px;height:38px;padding:0 12px;border-radius:999px;background:#eef2f9;overflow:hidden}
+.toolbar button,.toolbar select,.toolbar a{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:13.5px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.toolbar button{width:32px;justify-content:center;padding:0}
+.toolbar button:hover,.toolbar select:hover{background:#dde6f5}
+.toolbar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.toolbar select#outline{display:block;max-width:260px;text-overflow:ellipsis}
+.toolbar a{margin-left:auto;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600}
+.toolbar a:hover{background:var(--blue-dark);color:#fff}
+.sep{width:1px;height:18px;margin:0 8px;background:#ccd4e2}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1px solid #cbd3e1;border-radius:999px;background:#fff;color:var(--blue);font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.3;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue);box-shadow:0 6px 16px rgba(26,95,208,.16)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.share{background:#c2e7ff;border-color:#c2e7ff;color:#001d35}
-.toggle{display:none}
-.layout{display:flex;align-items:flex-start}
-nav{position:sticky;top:64px;width:280px;flex:none;height:calc(100vh - 64px);overflow-y:auto;padding:20px 16px 20px 0;background:#fff;border-right:1px solid var(--line)}
-nav p{padding:0 0 12px 24px;color:var(--muted)}
-nav a{display:flex;gap:10px;padding:10px 16px 10px 24px;margin-bottom:2px;border-radius:0 999px 999px 0;color:#444746;text-decoration:none;font-size:14px}
-nav a:hover{background:#f1f3f4}
-nav a.act{background:var(--tab);color:#041e49;font-weight:700}
-main{flex:1;min-width:0;padding:24px}
-article{max-width:816px;margin:0 auto 24px;padding:64px 72px;background:#fff;border:1px solid var(--line);min-height:calc(100vh - 112px);scroll-margin-top:80px}
+.btn.primary:hover{background:var(--blue-dark);color:#fff}
+.btn.share{min-height:38px;padding:8px 22px;background:#cde7ff;border-color:#cde7ff;color:#06284f}
+
+/* sidebar */
+nav{position:fixed;top:var(--head);bottom:0;left:0;z-index:9;width:var(--side);display:flex;flex-direction:column;gap:2px;padding:14px 12px 12px 0;overflow-y:auto;overscroll-behavior:contain}
+nav p{padding:0 0 6px 20px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+nav a{position:relative;flex:0 1 50px;min-height:30px;display:flex;align-items:center;gap:10px;padding:0 8px 0 18px;border-radius:0 999px 999px 0;color:var(--text);font-size:14.5px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,padding .2s}
+nav a:hover{background:#e8edf6;color:var(--ink);padding-left:22px}
+nav a.act{background:var(--tab);color:#0a2a5e;font-weight:700}
+nav a.act::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tabicon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+
+/* page */
+main{margin-left:var(--side);padding:0 24px 32px}
+.ruler{position:sticky;top:var(--head);z-index:2;overflow:hidden;display:flex;align-items:flex-start;max-width:860px;height:26px;margin:0 auto 14px;border-bottom:1px solid #c9d0db;
+  background:repeating-linear-gradient(90deg,#c2c8d2 0 1px,transparent 1px 10px) 0 18px/100% 7px no-repeat,var(--canvas)}
+.ruler span{width:80px;flex:none;text-align:right;transform:translateX(5px);font-size:10px;line-height:18px;color:var(--muted)}
+.ruler span:nth-of-type(n+10){display:none}
+.ruler i{position:absolute;bottom:0;left:80px;margin-left:-6px;border:6px solid transparent;border-top:9px solid #4285f4;border-bottom:0}
+.ruler i:last-child{left:auto;right:80px;margin:0 -6px 0 0}
+article{scroll-margin-top:calc(var(--head) + 60px);max-width:860px;margin:0 auto;padding:68px 76px 40px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);min-height:calc(100vh - var(--head) - 72px)}
 .js article{display:none}
-.js article.act{display:block;margin-bottom:0}
-h1{font-size:30px;line-height:1.25;margin-bottom:12px}
-h2{font-size:21px;line-height:1.3;margin:32px 0 12px}
-h3{font-size:16px;margin:20px 0 6px}
-p,ul,table,form,pre{margin-bottom:14px}
-ul{padding-left:24px}
-li{margin-bottom:4px}
-.subtitle{font-size:16px;font-weight:700}
-small{color:var(--muted)}
-table{width:100%;border-collapse:collapse}
-th,td{border:1px solid #000;padding:9px 11px;text-align:left;vertical-align:top;font-size:14px}
-.flow{padding:10px 14px;background:#f1f3f4;border-radius:6px;font-size:14px}
-pre{white-space:pre-wrap;font:inherit;padding:14px 16px;border-left:3px solid var(--tab);background:var(--canvas)}
-form{display:grid;gap:12px;max-width:460px}
-label{display:grid;gap:4px;font-size:13px;font-weight:700}
-input,textarea{width:100%;padding:9px 10px;border:1px solid #747775;border-radius:6px;font:15px Arial,Helvetica,sans-serif;color:var(--text)}
+.js article.act{display:block;animation:page .35s ease}
+@keyframes page{from{opacity:0;transform:translateY(10px)}}
+
+/* typography */
+h1,h2,h3{color:var(--ink);scroll-margin-top:calc(var(--head) + 40px)}
+h1{margin-bottom:14px;font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.022em}
+h1::after{content:"";display:block;width:52px;height:4px;margin-top:16px;border-radius:4px;background:var(--blue)}
+h2{margin:48px 0 18px;padding-top:30px;border-top:1px solid var(--line);font-size:21px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+h3{margin:28px 0 10px;font-size:17px;line-height:1.45;font-weight:650}
+p,ul,pre{margin-bottom:18px}
+ul{padding-left:22px}
+li{margin-bottom:8px}
+strong{color:var(--ink);font-weight:650}
+small{color:var(--muted);font-size:13px}
+.subtitle{margin-bottom:28px;font-size:18px;line-height:1.6;font-weight:500;color:var(--muted)}
+#start h1+.subtitle{color:var(--blue-dark);font-weight:650}
+#start .subtitle+p{padding:18px 22px;border-left:4px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;background:var(--blue-soft)}
+#start .subtitle+p strong{font-weight:500}
+
+/* cards */
+.cards{display:grid;gap:16px;margin-bottom:24px;counter-reset:card}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.card{padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#b9cbee;box-shadow:0 14px 30px rgba(26,95,208,.1)}
+.card>h3{margin-top:0}
+.card>:last-child{margin-bottom:0}
+.card p{font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
+.flow span{padding:5px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.chips li{margin:0;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#f8fafd;font-size:14.5px;font-weight:500;transition:border-color .2s,background .2s}
+.chips li:hover{border-color:var(--blue);background:var(--blue-soft)}
+.links{display:grid;gap:12px;padding:0;list-style:none}
+.links li{position:relative;margin:0;padding:16px 46px 16px 20px;border:1px solid var(--line);border-radius:var(--radius);line-height:1.5;font-weight:600;transition:border-color .2s,box-shadow .2s,transform .2s}
+.links li::after{content:"↗";position:absolute;right:18px;top:16px;color:var(--muted)}
+.links li:hover{transform:translateY(-2px);border-color:#b9cbee;box-shadow:0 10px 24px rgba(26,95,208,.1)}
+.links a{text-decoration:none;color:var(--ink)}
+.links a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.links li:hover a{color:var(--blue)}
+.links small{display:inline-block;margin-top:4px;font-weight:500}
+
+/* tables */
+table{width:100%;margin:6px 0 26px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:15px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px;line-height:1.65}
+th{background:#eef3fc;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:0}
+tbody td:first-child{color:var(--ink);font-weight:650}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#f6f9ff}
+
+/* intro blurbs */
+pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.8;padding:18px 20px;border:1px dashed #c3d0e8;border-radius:10px;background:#f8fafd}
+
+/* booking form */
+form{display:grid;gap:18px;max-width:560px;padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:#fbfcfe}
+label{display:grid;gap:7px;font-size:13.5px;font-weight:650;color:var(--ink)}
+.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,textarea{width:100%;min-width:0;min-height:46px;padding:11px 14px;border:1px solid #cbd3e1;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+input:hover,textarea:hover{border-color:#9db3da}
+input:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,95,208,.15)}
+textarea{resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.next{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+
+/* previous / next */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+.pager a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.pager a:hover{border-color:var(--blue);background:var(--blue-soft)}
+.pager .nextlink{grid-column:3;text-align:right}
+.pager .count{grid-column:2;grid-row:1;color:var(--muted);white-space:nowrap}
+.pager .prevlink{grid-column:1;grid-row:1}
+.actionbar{display:none}
+
+@media (min-width:901px){
+  article.zoomed{padding-left:36px;padding-right:36px}
+}
+@media (min-width:901px) and (max-width:1200px){article{padding:52px 44px 32px}.cards.two{grid-template-columns:1fr}}
+@media (min-width:901px) and (max-height:620px){
+  nav{gap:1px;padding-top:8px;padding-bottom:6px}
+  nav p{padding-bottom:2px}
+}
 @media (max-width:900px){
-  .toggle{display:inline-block;padding:8px 12px}
-  nav{position:fixed;left:0;z-index:9;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  :root{--head:84px}
+  .toolbar,.ruler{display:none}
+  header .toggle{display:inline-flex;min-height:40px;padding:0 14px}
+  nav{width:min(300px,85vw);padding-top:16px;background:#fff;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:0 16px 40px rgba(20,24,31,.22)}
   nav.open{transform:none;visibility:visible}
-  main{padding:0}
-  article{margin:0;border:0;padding:28px 20px;min-height:calc(100vh - 64px)}
+  nav a{flex:0 0 46px}
+  main{margin:0;padding:16px}
+  article{padding:40px 36px 28px;min-height:calc(100vh - var(--head) - 32px)}
 }
 @media (max-width:600px){
-  header{gap:8px;padding:0 10px}
-  header img,.title small,.hide-s{display:none}
-  .title b{font-size:15px}
-  .btn{padding:8px 12px;font-size:13px}
-  h1{font-size:24px}
-  h2{font-size:18px}
+  :root{--head:64px}
+  body{font-size:15.5px}
+  header{flex-wrap:nowrap;gap:8px;padding:0 10px}
+  .docicon,.menubar,.avatar{display:none}
+  .title b{padding:0;font-size:14.5px;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .btn.share{padding:8px 16px;font-size:13.5px}
+  main{padding:0 0 72px}
+  article{padding:28px 18px 24px;border:0;border-radius:0;box-shadow:none}
+  h1{font-size:27px}
+  h2{margin-top:36px;padding-top:24px;font-size:19px}
+  .subtitle{font-size:16px}
+  .cards.two,.two-fields{grid-template-columns:1fr}
+  .card{padding:18px}
+  form{padding:18px}
+  .row .btn{flex:1 1 100%}
   thead{display:none}
   table,tbody,tr,td{display:block}
-  tr{border:1px solid #000;margin-bottom:10px}
-  td{border:0;padding:6px 11px}
-  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  table{border:0;border-radius:0;overflow:visible}
+  tr{margin-bottom:14px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  td{padding:8px 16px;border:0}
+  td:first-child{padding-top:14px;padding-bottom:10px;background:#eef3fc}
+  td:last-child{padding-bottom:14px}
+  td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pager{grid-template-columns:1fr 1fr}
+  .pager .count{grid-column:1/-1;grid-row:2;text-align:center}
+  .pager .nextlink{grid-column:2;grid-row:1}
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;padding:10px 12px;background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+  .actionbar .btn{min-height:42px;padding:8px}
 }
-
-/* reading comfort: more air, same text size */
-body{line-height:1.75;color:#2a2d31}
-h1,h2,h3{color:#14171a}
-article{max-width:840px;padding:72px 80px;border-radius:8px;box-shadow:0 1px 3px rgba(60,64,67,.08)}
-h1{margin-bottom:20px}
-h2{margin:52px 0 20px;padding-top:32px;border-top:1px solid var(--line)}
-h3{margin:36px 0 10px}
-h2+h3{margin-top:0}
-p,ul,pre{margin-bottom:20px}
-.subtitle{margin-bottom:28px;line-height:1.6}
-ul{padding-left:22px}
-li{margin-bottom:12px}
-table{margin:8px 0 28px}
-th,td{border-color:#d3d6da;padding:16px 18px;line-height:1.65}
-th{background:#f4f6f8}
-.flow{padding:16px 18px;line-height:1.9}
-pre{padding:20px 22px;line-height:1.8}
-form{gap:20px}
-label{gap:8px}
-input,textarea{padding:12px 14px}
-.next{margin-top:56px;padding-top:24px}
-nav a{padding-top:12px;padding-bottom:12px;margin-bottom:4px}
-@media (max-width:900px){article{border-radius:0;box-shadow:none;padding:32px 22px}}
-@media (max-width:600px){
-  h2{margin-top:40px;padding-top:26px}
-  h3{margin-top:30px}
-  tr{border-color:#d3d6da;border-radius:8px;margin-bottom:16px;padding:8px 0}
-  td{padding:8px 16px}
-}
-
-/* sidebar stays put; its spacing follows the screen height so every tab fits */
-nav{position:fixed;top:64px;bottom:0;left:0;height:auto;display:flex;flex-direction:column;gap:clamp(2px,1vh,10px);padding-top:clamp(12px,2.4vh,24px);padding-bottom:12px;overscroll-behavior:contain}
-nav p{padding-bottom:clamp(2px,1vh,10px)}
-nav a{flex:none;margin:0;padding-top:clamp(7px,1.35vh,13px);padding-bottom:clamp(7px,1.35vh,13px);line-height:1.5}
-@media (min-width:901px){main{margin-left:280px}}
-
-/* document editor feel */
-:root{--head:84px}
-header{height:var(--head);background:#f9fbfd;border-bottom:1px solid #e1e3e6}
-.docicon{width:28px;height:38px;flex:none}
-.title b{font-size:18px;padding-left:8px}
-.menubar{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px;overflow:hidden;height:28px}
-.menubar a,.menubar button{padding:3px 8px;border:0;border-radius:4px;background:none;color:#1f1f1f;font:14px/1.6 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
-.menubar a:hover,.menubar button:hover{background:#e8eaed}
-.avatar{width:36px;height:36px;flex:none}
-.btn.share{padding:10px 24px}
-nav{top:var(--head);background:#f9fbfd;border-right:0}
-nav a.act{background:#d3e3fd}
-nav a{gap:8px;padding-left:20px;padding-right:8px;white-space:nowrap;font-size:13.5px}
-.ruler{background-color:#f9fbfd}
-.tabicon{width:18px;height:18px;flex:none;align-self:center;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-main{padding-top:0}
-.ruler{position:sticky;top:var(--head);z-index:2;max-width:840px;height:26px;margin:0 auto 14px;border-bottom:1px solid #c4c7c5;
-  background:repeating-linear-gradient(90deg,#80868b 0 1px,transparent 1px 80px) 80px 10px/100% 16px no-repeat,repeating-linear-gradient(90deg,#bdc1c6 0 1px,transparent 1px 10px) 0 18px/100% 8px no-repeat,#f9fbfd}
-article{border-radius:0;border-color:#dadce0;box-shadow:0 1px 4px rgba(60,64,67,.14);scroll-margin-top:calc(var(--head) + 40px)}
-@media (max-width:900px){.ruler{display:none}main{padding:0}}
-@media (max-width:600px){:root{--head:64px}.docicon{width:22px;height:30px}.title b{font-size:15px;padding-left:0}.menubar,.avatar{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
-  header,nav,.ruler,.next,#booking .row{display:none}
+  header,nav,.ruler,.pager,.actionbar,#booking .row{display:none}
   body{background:#fff}
-  main{margin:0!important;padding:0}
-  .js article,article{display:block;border:0;box-shadow:none;margin:0;padding:0 0 24px;min-height:0}
+  main{margin:0!important;padding:0!important}
+  article,.js article,.js article.act{display:block;border:0;box-shadow:none;padding:0 0 24px;min-height:0;zoom:1!important;animation:none}
+  .card,.links li,tr{break-inside:avoid}
 }
-.ruler{background-color:#f9fbfd}
 
-/* toolbar and ruler */
-:root{--head:132px}
-header{flex-wrap:wrap;align-content:center;row-gap:8px}
-.toolbar{flex:0 0 100%;display:flex;align-items:center;gap:4px;height:40px;padding:0 14px;border-radius:24px;background:#edf2fa;overflow:hidden}
-.toolbar button,.toolbar select,.toolbar a{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#444746;font:14px Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
-.toolbar button{width:32px;justify-content:center}
-.toolbar button:hover,.toolbar select:hover,.toolbar a:hover{background:#dfe5ee}
-.toolbar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.toolbar select#outline{display:block;max-width:240px;text-overflow:ellipsis}
-.sep{width:1px;height:20px;margin:0 8px;background:#c7cacd}
-.ruler{overflow:hidden;display:flex;align-items:flex-start;background:repeating-linear-gradient(90deg,#bdc1c6 0 1px,transparent 1px 10px) 0 18px/100% 7px no-repeat,#f9fbfd}
-.ruler span{width:80px;flex:none;text-align:right;transform:translateX(5px);font:10px/18px Arial,Helvetica,sans-serif;color:#5f6368}
-.ruler i{position:absolute;bottom:0;left:80px;margin-left:-6px;border:6px solid transparent;border-top-color:#4285f4;border-bottom:0;border-top-width:9px}
-.ruler i:last-child{left:auto;right:80px;margin:0 -6px 0 0}
-.ruler span:nth-of-type(n+10){display:none}
-h1{font-weight:400;font-size:32px}
-h2{font-weight:400;font-size:23px}
-article{scroll-margin-top:calc(var(--head) + 40px)}
-h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
-@media (max-width:900px){:root{--head:84px}.toolbar,.ruler{display:none}}
-@media (max-width:600px){:root{--head:64px}h1{font-size:26px}h2{font-size:20px}}
-@media print{.toolbar{display:none}article,.js article{zoom:1!important}}
-@media (min-width:901px) and (max-width:1300px){article.zoomed{padding:40px 28px}article.zoomed th,article.zoomed td{padding:10px}}
-@media (min-width:901px) and (max-height:620px){nav{gap:1px;padding-top:8px;padding-bottom:6px}nav p{padding-bottom:2px}nav a{padding-top:5px;padding-bottom:5px}}
+/* one accent colour per tab */
+:root{--a:#1a5fd0}
+#start,[href="#start"]{--a:#1a5fd0}
+#about,[href="#about"]{--a:#6b3fc4}
+#services,[href="#services"]{--a:#0f766e}
+#products,[href="#products"]{--a:#3f51b5}
+#industries,[href="#industries"]{--a:#a15a0a}
+#workflows,[href="#workflows"]{--a:#0b6e8a}
+#articles,[href="#articles"]{--a:#a8326b}
+#book,[href="#book"]{--a:#1a5fd0}
+#intros,[href="#intros"]{--a:#6b3fc4}
+article{border-top:5px solid var(--a)}
+h1{color:var(--a)}
+h1::after{background:var(--a)}
+h2::before{content:"";display:inline-block;width:5px;height:.95em;margin-right:12px;border-radius:3px;background:var(--a);vertical-align:-.1em}
+h3{color:color-mix(in srgb,var(--a) 60%,var(--ink))}
+nav a.act{background:color-mix(in srgb,var(--a) 16%,#fff);color:color-mix(in srgb,var(--a) 55%,#000)}
+nav a.act::before{background:var(--a)}
+nav a:hover{background:color-mix(in srgb,var(--a) 9%,#fff)}
+th{background:color-mix(in srgb,var(--a) 10%,#fff);color:color-mix(in srgb,var(--a) 75%,#000)}
+tbody tr:hover{background:color-mix(in srgb,var(--a) 5%,#fff)}
+.card{border-top:4px solid var(--a);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 6%,#fff),#fff 55%)}
+.card:hover{border-color:var(--a);box-shadow:0 14px 30px color-mix(in srgb,var(--a) 16%,transparent)}
+.flow span{background:color-mix(in srgb,var(--a) 11%,#fff);color:color-mix(in srgb,var(--a) 75%,#000)}
+.chips li{border-color:color-mix(in srgb,var(--a) 25%,#fff);background:color-mix(in srgb,var(--a) 7%,#fff)}
+.chips li:hover,.links li:hover,.pager a:hover{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,#fff)}
+.links li::after{color:var(--a)}
+.pager a{color:var(--a)}
+.pager .nextlink{border-color:var(--a);background:var(--a);color:#fff}
+.pager .nextlink:hover{background:var(--a);color:#fff;filter:brightness(1.12)}
+#start .subtitle+p{border-color:var(--a);background:color-mix(in srgb,var(--a) 7%,#fff)}
+@media (max-width:600px){td:first-child{background:color-mix(in srgb,var(--a) 8%,#fff)}}
+@media print{article{border-top:0}}
 
-/* slimmer header, larger tabs */
+/* website-style banner at the top of each tab */
+.hero{position:relative;overflow:hidden;margin:-34px -42px 34px;padding:40px 42px;border-radius:14px;color:#fff;background:linear-gradient(120deg,#0e1738 8%,color-mix(in srgb,var(--a) 85%,#0e1738))}
+.hero::after{content:"";position:absolute;right:-80px;top:-100px;width:250px;height:250px;border:36px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+.hero h1{margin:0;color:#fff}
+.hero h1::after{background:#5eead4}
+.hero p,#start .hero h1+.subtitle{margin:16px 0 0;color:#e4e8fb;font-size:16.5px}
+.cta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cta .btn{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff}
+.cta .btn.primary{border-color:#5eead4;background:#5eead4;color:#06302c}
+#start .hero+p{padding:18px 22px;border-left:4px solid var(--a);border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--a) 7%,#fff)}
+#start .hero+p strong{font-weight:500}
+@media (min-width:901px) and (max-width:1200px){.hero{margin:-22px -12px 30px;padding:32px 30px}}
+@media (min-width:901px){article.zoomed .hero{margin-left:0;margin-right:0}}
+@media (max-width:900px){.hero{margin:-20px -16px 28px;padding:32px 24px}}
+@media (max-width:600px){.hero{margin:-16px -6px 24px;padding:26px 20px}.cta .btn{flex:1 1 100%}}
+@media print{.hero{margin:0 0 16px;padding:0;background:none;color:#000}.hero h1,.hero p,#start .hero h1+.subtitle{color:#000}.hero::after,.cta{display:none}}
+
+/* no toolbar or scale; company logo in the header */
+.logo{width:42px;height:42px;flex:none;border-radius:50%}
+main{padding-top:20px}
+@media (min-width:601px){:root{--head:72px}}
+@media (max-width:600px){.logo{width:34px;height:34px}main{padding-top:0}}
+
+/* website finish: same header, tabs and page, less like a document */
+body{background:radial-gradient(900px 500px at 90% 0,#ece8ff,transparent 70%),radial-gradient(800px 500px at 20% 100%,#e0f5f1,transparent 70%),#f4f6fb;background-attachment:fixed}
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(14,23,56,.07);border-bottom:0}
+.title b{font-weight:800;letter-spacing:-.015em}
+.menubar a,.menubar button{font-weight:600}
+@media (min-width:1100px){
+  .title{display:flex;align-items:center;gap:20px}
+  .title b{margin-right:auto;font-size:18px}
+  .menubar{height:auto;gap:4px;align-items:center}
+  .menubar a,.menubar button{padding:8px 14px;border-radius:999px;font-size:14px}
+  .menubar a[href="#book"]{background:linear-gradient(100deg,#1a5fd0,#6b3fc4);color:#fff}
+  .menubar a[href="#book"]:hover{color:#fff;filter:brightness(1.12)}
+}
+article{border:0;border-radius:24px;box-shadow:0 2px 4px rgba(14,23,56,.04),0 18px 48px rgba(14,23,56,.09)}
+.js article.act{animation:page .35s ease}
 @media (min-width:901px){
-  :root{--head:108px}
-  header{row-gap:2px}
-  .docicon{width:24px;height:32px}
-  .title{line-height:1.2}
-  .menubar{height:24px;margin-top:0}
-  .menubar a,.menubar button{padding:1px 8px;font-size:13.5px}
-  .btn.share{padding:8px 20px}
-  .avatar{width:32px;height:32px}
-  .toolbar{height:34px}
-  .toolbar button,.toolbar select,.toolbar a{height:28px}
-  .ruler{margin-bottom:10px}
-  nav{width:296px;gap:2px;padding-top:12px;padding-bottom:10px}
-  nav p{font-size:14px;padding-bottom:6px}
-  nav a{flex:0 1 50px;min-height:30px;align-items:center;gap:10px;padding:0 8px 0 18px;font-size:15px}
-  .tabicon{width:20px;height:20px}
-  main{margin-left:296px}
+  :root{--side:300px}
+  main{padding:20px 28px 32px}
+  article{max-width:980px}
+  nav{top:calc(var(--head) + 20px);bottom:20px;left:18px;width:272px;padding:16px 12px;border:0;border-radius:24px;background:#fff;box-shadow:0 2px 4px rgba(14,23,56,.04),0 18px 48px rgba(14,23,56,.09)}
+  nav p{padding-left:12px}
+  nav a{border-radius:14px;padding:0 12px}
+  nav a:hover{transform:translateX(3px);padding:0 12px}
+  nav a.act,nav a.act:hover{background:linear-gradient(100deg,var(--a),color-mix(in srgb,var(--a) 70%,#0e1738));color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--a) 30%,transparent)}
+  nav a.act::before{display:none}
+  nav a span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#f1f3fa;font-size:14px}
+  nav a.act span{background:rgba(255,255,255,.95)}
+  .hero{padding:48px 46px}
+  .hero h1{font-size:38px}
 }
+.hero{border-radius:18px;background:radial-gradient(420px 260px at 92% 0,color-mix(in srgb,var(--a) 90%,#fff 10%),transparent 75%),linear-gradient(120deg,#0e1738 10%,color-mix(in srgb,var(--a) 80%,#0e1738))}
+@media print{body{background:#fff}}
+
+/* header */
+header{background:linear-gradient(105deg,#0e1738,#1b2159 55%,#35206b);color:#fff;box-shadow:0 8px 24px rgba(14,23,56,.2);border-bottom:2px solid #5eead4}
+.title b{color:#fff}
+.title .tagline{display:block;padding-left:8px;color:#aab4e6;font-size:12px;font-weight:600;line-height:1.5}
+.logo{box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.menubar a{color:#dbe0fb}
+.menubar a:hover{background:rgba(255,255,255,.13);color:#fff}
+header .btn.share{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+header .btn.share:hover{background:rgba(255,255,255,.14)}
+header .toggle{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+header .toggle:hover{background:rgba(255,255,255,.18)}
+@media (min-width:601px){:root{--head:80px}}
+@media (min-width:1100px){
+  header{padding:0 28px;column-gap:14px}
+  .title .brand{margin-right:auto;min-width:0}
+  .title b{margin:0}
+  .menubar a[href="#book"]{order:1;margin-left:10px;padding:9px 20px;background:#5eead4;color:#06302c;font-weight:700}
+  .menubar a[href="#book"]:hover{background:#8af5e3;color:#06302c;filter:none}
+}
+@media (max-width:1099px){.tagline{display:none}.title .tagline{display:none}}
+@media (min-width:601px) and (max-width:1099px){.menubar{height:26px}}
+header .title b,header .title .tagline{padding-left:0}
+
+/* small finishing touches */
+h2{margin:40px 0 16px;padding-top:0;border-top:0}
+.hero+h2,.cta+h2{margin-top:0}
+#about h2+p{padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--a) 6%,#fff),#fff 70%);transition:transform .2s,box-shadow .2s,border-color .2s}
+#about h2+p:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a) 40%,#fff);box-shadow:0 10px 24px color-mix(in srgb,var(--a) 12%,transparent)}
+.hero{margin-bottom:30px}
+header .title b{font-size:18px}
+.btn{font-weight:700}
+@media (min-width:901px){
+  .hero{padding:38px 44px}
+  .hero h1{font-size:34px}
+  nav{bottom:auto;max-height:calc(100vh - var(--head) - 40px)}
+  nav a{flex:0 0 auto;height:46px}
+}
+@media (min-width:901px) and (max-height:680px){nav a{height:38px}nav{padding:10px}}
+
+/* bigger sidebar, tables shown as cards */
+body{font-size:16.5px}
+@media (min-width:901px){
+  :root{--side:320px}
+  nav{width:292px;bottom:20px;max-height:none;gap:4px;padding:20px 14px}
+  nav p{font-size:13px}
+  nav a,nav a:hover{height:auto;flex:0 1 58px;min-height:36px;padding:0 14px;gap:12px;font-size:15.5px}
+  nav a span{width:36px;height:36px;max-height:100%;border-radius:11px;font-size:18px}
+}
+@media (min-width:901px) and (max-width:1100px){:root{--side:290px}nav{width:262px}nav a,nav a:hover{font-size:14px}}
+@media (min-width:901px) and (max-height:680px){nav{gap:1px;padding:10px}nav a span{width:28px;height:28px;font-size:14px}}
+@media (min-width:601px){
+  article table,article tbody{display:block}
+  article table{border:0;border-radius:0;overflow:visible}
+  article thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  article tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  article tbody tr{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-top:4px solid var(--a);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--a) 6%,#fff),#fff 60%);transition:transform .2s,box-shadow .2s}
+  article tbody tr:hover{transform:translateY(-3px);box-shadow:0 14px 28px color-mix(in srgb,var(--a) 15%,transparent)}
+  article tbody td,article tbody td:first-child{display:block;padding:0;border:0;background:none;box-shadow:none;font-size:15px}
+  article tbody td:first-child{font-size:17px;line-height:1.45;color:var(--ink)}
+  #start tbody td::before{content:attr(data-label);display:block;margin-bottom:3px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--a)}
+}
+
+/* calm, light palette */
+:root{--ink:#33415c;--text:#4a5568;--a:#5b7fc7}
+#start,[href="#start"]{--a:#5b7fc7}
+#about,[href="#about"]{--a:#8a78c2}
+#services,[href="#services"]{--a:#4f9a8f}
+#products,[href="#products"]{--a:#6f83c4}
+#industries,[href="#industries"]{--a:#b0875a}
+#workflows,[href="#workflows"]{--a:#4d93ac}
+#articles,[href="#articles"]{--a:#b5728f}
+#book,[href="#book"]{--a:#5b7fc7}
+#intros,[href="#intros"]{--a:#8a78c2}
+body{background:#f6f8fb}
+header{background:rgba(255,255,255,.96);color:var(--ink);border-bottom:1px solid #e6ebf3;box-shadow:0 2px 12px rgba(51,65,92,.05)}
+header .title b{color:var(--ink)}
+header .title .tagline{color:#7a86a0}
+.menubar a{color:#4a5568}
+.menubar a:hover{background:#eef3fb;color:var(--ink)}
+header .btn.share{border-color:#d8e0ee;color:var(--ink)}
+header .btn.share:hover{background:#eef3fb}
+header .toggle,header .toggle:hover{background:#fff;border-color:#d8e0ee;color:var(--ink)}
+header .menubar a[href="#book"],header .menubar a[href="#book"]:hover{filter:none}
+@media (min-width:1100px){header .menubar a[href="#book"]{background:#dbe7fb;color:#2f4a7d}header .menubar a[href="#book"]:hover{background:#cfdef8}}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 17%,#fff),color-mix(in srgb,var(--a) 7%,#fff));color:var(--ink);border:1px solid color-mix(in srgb,var(--a) 20%,#fff)}
+.hero::after{border-color:color-mix(in srgb,var(--a) 10%,transparent)}
+.hero h1{color:var(--ink)}
+.hero h1::after{background:var(--a)}
+.hero p,#start .hero h1+.subtitle{color:#4a5568}
+.cta .btn{background:#fff;border-color:color-mix(in srgb,var(--a) 35%,#fff);color:var(--ink)}
+.cta .btn.primary,.cta .btn.primary:hover{background:color-mix(in srgb,var(--a) 30%,#fff);border-color:color-mix(in srgb,var(--a) 45%,#fff);color:#263b66}
+.btn.primary,.btn.primary:hover{background:#dbe7fb;border-color:#c3d5f5;color:#2f4a7d}
+h3,.card h3{color:var(--ink)}
+article tbody td:first-child{color:var(--ink)}
+@media (min-width:901px){
+  nav a.act,nav a.act:hover{background:color-mix(in srgb,var(--a) 18%,#fff);color:var(--ink);box-shadow:none}
+}
+nav a.act{background:color-mix(in srgb,var(--a) 18%,#fff);color:var(--ink)}
+.pager a{color:var(--ink)}
+.pager .nextlink,.pager .nextlink:hover{background:color-mix(in srgb,var(--a) 22%,#fff);border-color:color-mix(in srgb,var(--a) 35%,#fff);color:var(--ink);filter:none}
+.pager .nextlink:hover{background:color-mix(in srgb,var(--a) 30%,#fff)}
+.actionbar .btn.primary{background:#dbe7fb;color:#2f4a7d}
+
+/* portfolio touches on Start Here */
+.who{display:grid;place-items:center;width:84px;height:84px;margin-bottom:20px;border-radius:50%;background:#fff;border:4px solid color-mix(in srgb,var(--a) 30%,#fff);color:var(--a);font-size:28px;font-weight:800;letter-spacing:.02em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{padding:5px 13px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--a) 25%,#fff);color:var(--ink);font-size:13.5px;font-weight:600}
+.stats{margin-bottom:24px}
+.stats p{margin:0 0 8px;font-size:13px;font-weight:700;color:#7a86a0}
+.stats div{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats a{display:block;padding:16px 10px;border:1px solid var(--line);border-radius:14px;text-align:center;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.4;transition:transform .2s,box-shadow .2s,border-color .2s}
+.stats a:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:0 10px 22px color-mix(in srgb,var(--a) 14%,transparent)}
+.stats b{display:block;color:var(--a);font-size:30px;font-weight:800;line-height:1.2}
+@media (min-width:1100px){#start .hero{padding-right:170px}.who{position:absolute;right:44px;top:50%;width:110px;height:110px;margin:-55px 0 0;font-size:36px;z-index:1}}
+@media (max-width:600px){.stats div{grid-template-columns:repeat(2,1fr)}}
+@media print{.who,.tags,.stats{display:none}}
+#start .stats+p{padding:18px 22px;border-left:4px solid var(--a);border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--a) 7%,#fff)}
+#start .stats+p strong{font-weight:500}
+
+/* fresher, still soft colours: two hues per tab */
+#start,[href="#start"],#book,[href="#book"]{--a:#4f6bdc;--b:#22b8a6}
+#about,[href="#about"],#intros,[href="#intros"]{--a:#7c5cd6;--b:#e0729e}
+#services,[href="#services"]{--a:#0f9484;--b:#4f8fe0}
+#products,[href="#products"]{--a:#5a63d8;--b:#a066d3}
+#industries,[href="#industries"]{--a:#c4762f;--b:#e06c75}
+#workflows,[href="#workflows"]{--a:#1f8fb8;--b:#27b391}
+#articles,[href="#articles"]{--a:#c4558a;--b:#8b6fe0}
+body{background:linear-gradient(135deg,#f1f4ff,#f3fbf9 50%,#fff5f8);background-attachment:fixed}
+header{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#4f6bdc,#22b8a6,#e0729e) 1}
+.hero{background:linear-gradient(120deg,color-mix(in srgb,var(--a) 22%,#fff),color-mix(in srgb,var(--b) 20%,#fff));border-color:color-mix(in srgb,var(--a) 22%,#fff)}
+.hero::after{border-color:rgba(255,255,255,.55)}
+.hero h1::after{width:72px;background:linear-gradient(90deg,var(--a),var(--b))}
+.who{border-color:#fff;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.primary,.btn.primary:hover,.cta .btn.primary,.cta .btn.primary:hover,.actionbar .btn.primary{background:linear-gradient(100deg,#4f6bdc,#7c5cd6);border-color:transparent;color:#fff}
+@media (min-width:1100px){header .menubar a[href="#book"],header .menubar a[href="#book"]:hover{background:linear-gradient(100deg,#4f6bdc,#7c5cd6);color:#fff}}
+h2::before{background:linear-gradient(var(--a),var(--b))}
+article .card,article tbody tr{border-top-color:var(--a);background:linear-gradient(160deg,color-mix(in srgb,var(--a) 9%,#fff),#fff 45%,color-mix(in srgb,var(--b) 7%,#fff))}
+article .card:nth-child(even),article tbody tr:nth-child(even){border-top-color:var(--b)}
+nav a.act,nav a.act:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 24%,#fff),color-mix(in srgb,var(--b) 18%,#fff))}
+@media (min-width:901px){nav a.act,nav a.act:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 24%,#fff),color-mix(in srgb,var(--b) 18%,#fff))}}
+.stats a{background:color-mix(in srgb,var(--a) 9%,#fff);border-color:color-mix(in srgb,var(--a) 22%,#fff)}
+.stats b{color:var(--a)}
+.pager .nextlink,.pager .nextlink:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 28%,#fff),color-mix(in srgb,var(--b) 26%,#fff))}
+.hero>:not(.who){position:relative;z-index:1}
+
+/* previous / next buttons */
+.pager a{min-height:58px;padding:12px 24px;border-radius:999px;font-size:14.5px;letter-spacing:.01em;transition:transform .2s,box-shadow .2s,background .2s,filter .2s}
+.pager .prevlink{justify-self:start;background:#fff;border:1.5px solid #dbe1ef}
+.pager .prevlink:hover{transform:translateX(-4px);border-color:var(--a);box-shadow:0 8px 18px color-mix(in srgb,var(--a) 16%,transparent)}
+.pager .nextlink,.pager .nextlink:hover{justify-self:end;justify-content:center;border:0;color:#fff;background:linear-gradient(100deg,color-mix(in srgb,var(--a) 92%,#1b2559),color-mix(in srgb,var(--b) 82%,#1b2559))}
+.pager .nextlink{box-shadow:0 10px 22px color-mix(in srgb,var(--a) 30%,transparent)}
+.pager .nextlink:hover{transform:translateX(4px);filter:brightness(1.08);box-shadow:0 14px 28px color-mix(in srgb,var(--a) 40%,transparent)}
+@media (max-width:600px){.pager a{justify-self:stretch;justify-content:center;text-align:center;min-height:56px;padding:10px 14px;border-radius:16px;font-size:12.5px}}
+.pager a{display:flex;align-items:center}
+@media (max-width:600px){.pager .nextlink{text-align:center}}
 </style>
 </head>
 <body>
 
 <header>
-  <button class="btn toggle" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Document tabs">☰</button>
-  <svg class="docicon" viewBox="0 0 28 38" aria-hidden="true"><path fill="#4285f4" d="M3 0h16l9 9v26a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/><path fill="#a1c2fa" d="M19 0l9 9h-9z"/><path stroke="#fff" stroke-width="2.4" d="M7 18h14M7 23h14M7 28h10"/></svg>
-  <div class="title"><b>The Dr. Ajay Kumar Connection Guide</b>
+  <button class="btn toggle" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu">☰</button>
+  <div class="title"><div class="brand"><b>The Dr. Ajay Kumar Connection Guide</b><span class="tagline">Founder &amp; CEO, AI Automation Labs</span></div>
     <div class="menubar">
-      <button type="button" id="print">Print / Save PDF</button>
       <a href="#book">Book a meeting</a>
       <a href="https://wa.me/919591377442" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://automationlabs.online/" target="_blank" rel="noopener">Company</a>
     </div>
   </div>
-  <button class="btn share" type="button" id="share">Share</button>
-  <img class="avatar" src="images/company-logo.webp" alt="AI Automation Labs logo" width="36" height="36">
-  <div class="toolbar" role="toolbar" aria-label="Page tools">
-    <button type="button" id="back" title="Back" aria-label="Back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h8a4 4 0 0 1 0 8h-2"/></svg></button>
-    <button type="button" id="forward" title="Forward" aria-label="Forward"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l4 4-4 4M16 9H8a4 4 0 0 0 0 8h2"/></svg></button>
-    <button type="button" id="tool-print" title="Print" aria-label="Print"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7V3h8v4M6 14H3V7h14v7h-3M6 11h8v6H6z"/></svg></button>
-    <button type="button" id="tool-link" title="Copy link" aria-label="Copy link"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l4-4M9 5.5l1-1a3.500 3.500 0 0 1 5 5l-1 1M11 14.500l-1 1a3.500 3.500 0 0 1-5-5l1-1"/></svg></button>
-    <span class="sep" aria-hidden="true"></span>
-    <select id="zoom" aria-label="Zoom">
-      <option value="0.75">75%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option>
-    </select>
-    <span class="sep" aria-hidden="true"></span>
-    <select id="outline" aria-label="Go to a heading on this tab"></select>
-    <span class="sep" aria-hidden="true"></span>
-    <a href="#book"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></svg>Book a meeting</a>
-  </div>
 </header>
 
 <div class="layout">
 <nav id="tabs">
-  <p>Document tabs</p>
-  <a href="#start"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">⭐</span>START HERE</a>
-  <a href="#about"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">👤</span>ABOUT + EXPERIENCE</a>
-  <a href="#services"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">📈</span>SERVICES</a>
-  <a href="#products"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">🧩</span>PRODUCTS + SOLUTIONS</a>
-  <a href="#industries"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">🏭</span>INDUSTRIES</a>
-  <a href="#workflows"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">⚙️</span>EXAMPLE WORKFLOWS</a>
-  <a href="#articles"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">✍️</span>ARTICLES</a>
-  <a href="#book"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">📅</span>BOOK A MEETING</a>
-  <a href="#intros"><svg class="tabicon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2.500" width="14" height="15" rx="2"/><path d="M6.500 7h7M6.500 10h7M6.500 13h4.500"/></svg><span aria-hidden="true">✉️</span>SWIPE INTRODUCTIONS</a>
+  <p>Menu</p>
+  <a href="#start"><span aria-hidden="true">⭐</span>START HERE</a>
+  <a href="#about"><span aria-hidden="true">👤</span>ABOUT + EXPERIENCE</a>
+  <a href="#services"><span aria-hidden="true">📈</span>SERVICES</a>
+  <a href="#products"><span aria-hidden="true">🧩</span>PRODUCTS + SOLUTIONS</a>
+  <a href="#industries"><span aria-hidden="true">🏭</span>INDUSTRIES</a>
+  <a href="#workflows"><span aria-hidden="true">⚙️</span>EXAMPLE WORKFLOWS</a>
+  <a href="#articles"><span aria-hidden="true">✍️</span>ARTICLES</a>
+  <a href="#book"><span aria-hidden="true">📅</span>BOOK A MEETING</a>
+  <a href="#intros"><span aria-hidden="true">✉️</span>SWIPE INTRODUCTIONS</a>
 </nav>
 
 <main>
-<div class="ruler" aria-hidden="true"><i></i><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><i></i></div>
 <article id="start">
+<div class="hero">
+<div class="who" aria-hidden="true">AK</div>
 <h1>The Dr. Ajay Kumar Connection Guide</h1>
 <p class="subtitle">Know a business owner who should meet me? Start here.</p>
+<div class="tags"><span>AI</span><span>Automation</span><span>Connected Systems</span><span>Greater Bengaluru Area</span></div>
+<div class="cta">
+<a class="btn primary" href="#book">Book a meeting</a>
+<a class="btn" href="https://wa.me/919591377442" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</div>
+<div class="stats">
+<p>AI Automation Labs at a glance</p>
+<div><a href="#services"><b>6</b>Services</a><a href="#services"><b>12</b>Capabilities</a><a href="#products"><b>5</b>Products</a><a href="#industries"><b>8</b>Industries served</a></div>
+</div>
 <p><strong>Founder &amp; CEO of AI Automation Labs, based in the Greater Bengaluru Area. I work with founders, CEOs and leadership teams, helping businesses drive digital transformation with AI, Automation &amp; Connected Systems.</strong></p>
 <p>If you're reading this, someone thought a conversation between us would be useful. You don't need to decide whether someone is a perfect fit. If a business owner comes to mind, make the introduction.</p>
 <h2>WHO TO INTRODUCE (30-second guide)</h2>
@@ -264,30 +517,34 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 </tbody>
 </table>
 <p>Fastest way to connect us: copy an intro from the <a href="#intros">Swipe Introductions</a> tab into an email to both of us (<a href="mailto:ajay@automationlabs.online">ajay@automationlabs.online</a>), or WhatsApp <a href="https://wa.me/919591377442" target="_blank" rel="noopener">+91 95913 77442</a>.</p>
-<p class="next"><a href="#about">Next: ABOUT + EXPERIENCE →</a></p>
+<div class="pager"><span class="count">1 of 9</span><a class="nextlink" href="#about">Next: ABOUT + EXPERIENCE →</a></div>
 </article>
 
 <article id="about">
+<div class="hero">
 <h1>About Dr. Ajay Kumar</h1>
 <p>Dr. Ajay Kumar is the Founder &amp; CEO of AI Automation Labs. He works with founders, CEOs and leadership teams, and writes on LinkedIn about using AI in business, productivity, decision bottlenecks and growth.</p>
+</div>
 <h2>Experience</h2>
 <p><strong>Founder &amp; CEO, AI Automation Labs</strong><br>The company works on digital transformation, AI and intelligent automation, CRM and ERP solutions, custom software, system integration and business intelligence.</p>
 <h2>Education</h2>
-<p>R. V. College of Engineering, Bangalore</p>
+<p>R. V. College of Engineering, Bangalore (2008 to 2012)</p>
+<h2>Art of Living</h2>
+<p>A recommendation on LinkedIn describes Dr. Kumar as <q>a committed instructor of ‘Art of Living’</q>.</p>
 <h2>Areas of expertise</h2>
 <h3>Consulting</h3>
-<ul>
+<ul class="chips">
 <li>Business Consulting</li>
 <li>Management Consulting</li>
 <li>IT Consulting</li>
 </ul>
 <h3>Technology</h3>
-<ul>
+<ul class="chips">
 <li>Cybersecurity</li>
 <li>Computer Networking</li>
 </ul>
 <h3>Leadership &amp; Coaching</h3>
-<ul>
+<ul class="chips">
 <li>Executive Coaching</li>
 <li>Leadership Development</li>
 <li>Training</li>
@@ -295,24 +552,40 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 <li>Life Coaching</li>
 </ul>
 <p><a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">Full profile on LinkedIn</a> · <a href="https://theuncharted.show/" target="_blank" rel="noopener">Blog: theuncharted.show</a></p>
-<p class="next"><a href="#services">Next: SERVICES →</a></p>
+<div class="pager"><a class="prevlink" href="#start">← START HERE</a><span class="count">2 of 9</span><a class="nextlink" href="#services">Next: SERVICES →</a></div>
 </article>
 
 <article id="services">
+<div class="hero">
 <h1>Services</h1>
 <p class="subtitle">AI Automation Labs connects business software, automates repetitive daily tasks and builds custom systems that scale.</p>
+</div>
+<div class="cards two">
+<section class="card">
 <h3>1. Digital Transformation</h3>
 <p>Modernising legacy processes and connecting operations, from first assessment through to production rollout.</p>
+</section>
+<section class="card">
 <h3>2. AI &amp; Intelligent Automation</h3>
 <p>AI agents and automated workflows that take over repetitive daily tasks, with escalation to people when needed.</p>
+</section>
+<section class="card">
 <h3>3. CRM &amp; ERP Solutions</h3>
 <p>Custom CRM and ERP systems, including inventory sync across branches and full audit trails.</p>
+</section>
+<section class="card">
 <h3>4. Custom Software Development</h3>
 <p>Software built around the way a business works, designed to scale as it grows.</p>
+</section>
+<section class="card">
 <h3>5. System Integration</h3>
 <p>Connecting existing tools such as SAP, Oracle, Tally and Salesforce so data is not entered twice.</p>
+</section>
+<section class="card">
 <h3>6. Business Intelligence</h3>
 <p>Dashboards, anomaly detection and daily summaries that give leaders a clear view of operations.</p>
+</section>
+</div>
 <h2>12 capabilities</h2>
 <table>
 <thead><tr><th scope="col">Capability</th><th scope="col">What it does</th></tr></thead>
@@ -331,11 +604,13 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 <tr><td data-label="Capability"><strong>AI Recommendation Engines</strong></td><td data-label="What it does">Relevant products or next actions are suggested from data.</td></tr>
 </tbody>
 </table>
-<p class="next"><a href="#products">Next: PRODUCTS + SOLUTIONS →</a></p>
+<div class="pager"><a class="prevlink" href="#about">← ABOUT + EXPERIENCE</a><span class="count">3 of 9</span><a class="nextlink" href="#products">Next: PRODUCTS + SOLUTIONS →</a></div>
 </article>
 
 <article id="products">
+<div class="hero">
 <h1>Products &amp; Solutions</h1>
+</div>
 <table>
 <thead><tr><th scope="col">Product</th><th scope="col">What it does</th></tr></thead>
 <tbody>
@@ -346,11 +621,13 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 <tr><td data-label="Product"><strong>AI Business Automation Platform</strong></td><td data-label="What it does">Connects business software and automates repetitive daily work.</td></tr>
 </tbody>
 </table>
-<p class="next"><a href="#industries">Next: INDUSTRIES →</a></p>
+<div class="pager"><a class="prevlink" href="#services">← SERVICES</a><span class="count">4 of 9</span><a class="nextlink" href="#industries">Next: INDUSTRIES →</a></div>
 </article>
 
 <article id="industries">
+<div class="hero">
 <h1>Industries We Serve</h1>
+</div>
 <table>
 <thead><tr><th scope="col">Industry</th><th scope="col">Typical needs</th></tr></thead>
 <tbody>
@@ -364,37 +641,55 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 <tr><td data-label="Industry"><strong>Local Service Providers</strong></td><td data-label="Typical needs">Call handling, bookings and payment reminders.</td></tr>
 </tbody>
 </table>
-<p class="next"><a href="#workflows">Next: EXAMPLE WORKFLOWS →</a></p>
+<div class="pager"><a class="prevlink" href="#products">← PRODUCTS + SOLUTIONS</a><span class="count">5 of 9</span><a class="nextlink" href="#workflows">Next: EXAMPLE WORKFLOWS →</a></div>
 </article>
 
 <article id="workflows">
+<div class="hero">
 <h1>What an automation looks like</h1>
 <p class="subtitle">Illustrative examples only. These are not completed client projects or results.</p>
+</div>
+<div class="cards">
+<section class="card">
 <h3>Enquiry to booked call</h3>
 <p>No enquiry waits until tomorrow.</p>
-<p class="flow">Form submitted → AI qualifies → WhatsApp reply → Calendar booking → CRM updated</p>
+<p class="flow"><span>Form submitted</span> → <span>AI qualifies</span> → <span>WhatsApp reply</span> → <span>Calendar booking</span> → <span>CRM updated</span></p>
+</section>
+<section class="card">
 <h3>Invoice to accounts sheet</h3>
 <p>No more typing bills by hand.</p>
-<p class="flow">Email PDF arrives → AI reads it → Human check → Sheet updated → Reminder set</p>
+<p class="flow"><span>Email PDF arrives</span> → <span>AI reads it</span> → <span>Human check</span> → <span>Sheet updated</span> → <span>Reminder set</span></p>
+</section>
+<section class="card">
 <h3>Old leads revival</h3>
 <p>Use the list you already paid to build.</p>
-<p class="flow">Old contacts → Segment → Draft message → Approve → Send</p>
+<p class="flow"><span>Old contacts</span> → <span>Segment</span> → <span>Draft message</span> → <span>Approve</span> → <span>Send</span></p>
+</section>
+<section class="card">
 <h3>Support inbox triage</h3>
 <p>Urgent messages reach the right person first.</p>
-<p class="flow">Inbox → AI sorts → Draft answer → Team approves</p>
+<p class="flow"><span>Inbox</span> → <span>AI sorts</span> → <span>Draft answer</span> → <span>Team approves</span></p>
+</section>
+<section class="card">
 <h3>Content pipeline</h3>
 <p>One idea, ready for every channel.</p>
-<p class="flow">Idea → AI drafts → Review → Schedule posts</p>
+<p class="flow"><span>Idea</span> → <span>AI drafts</span> → <span>Review</span> → <span>Schedule posts</span></p>
+</section>
+<section class="card">
 <h3>Morning business summary</h3>
 <p>Know the day before it starts.</p>
-<p class="flow">Sales and tasks → AI summary → Email at 9 AM</p>
-<p class="next"><a href="#articles">Next: ARTICLES →</a></p>
+<p class="flow"><span>Sales and tasks</span> → <span>AI summary</span> → <span>Email at 9 AM</span></p>
+</section>
+</div>
+<div class="pager"><a class="prevlink" href="#industries">← INDUSTRIES</a><span class="count">6 of 9</span><a class="nextlink" href="#articles">Next: ARTICLES →</a></div>
 </article>
 
 <article id="articles">
+<div class="hero">
 <h1>Articles on LinkedIn</h1>
 <p class="subtitle">Titles appear as published. They are article headlines, not stated results or guarantees.</p>
-<ul>
+</div>
+<ul class="links">
 <li><a href="https://www.linkedin.com/pulse/your-degree-might-scandal-why-real-world-skills-matter-kumar-jxtxf" target="_blank" rel="noopener">Your degree might be a scandal - Why real world skills matter!</a><br><small><time datetime="2026-06-21">21 Jun 2026</time></small></li>
 <li><a href="https://www.linkedin.com/pulse/create-value-your-business-dr-ajay-kumar-mc7qf" target="_blank" rel="noopener">Create Value with your Business</a><br><small><time datetime="2026-06-05">5 Jun 2026</time></small></li>
 <li><a href="https://www.linkedin.com/pulse/being-busy-vs-productive-shocking-truth-change-way-you-kumar-aqojf" target="_blank" rel="noopener">Being Busy Vs Being Productive - The shocking truth that will change the way you look at work!</a><br><small><time datetime="2026-05-27">27 May 2026</time></small></li>
@@ -406,16 +701,20 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 <li><a href="https://www.linkedin.com/pulse/ai-taking-over-your-job-shocking-truth-future-dr-ajay-kumar-hosic" target="_blank" rel="noopener">AI Is NOT taking over your JOB! (The Shocking truth about the future)</a><br><small><time datetime="2026-04-16">16 Apr 2026</time></small></li>
 <li><a href="https://www.linkedin.com/pulse/ai-automations-business-growth-dr-ajay-kumar-xrofc" target="_blank" rel="noopener">AI Automations for Business Growth</a><br><small><time datetime="2026-04-15">15 Apr 2026</time></small></li>
 </ul>
-<p class="next"><a href="#book">Next: BOOK A MEETING →</a></p>
+<div class="pager"><a class="prevlink" href="#workflows">← EXAMPLE WORKFLOWS</a><span class="count">7 of 9</span><a class="nextlink" href="#book">Next: BOOK A MEETING →</a></div>
 </article>
 
 <article id="book">
+<div class="hero">
 <h1>Book a meeting</h1>
 <p>Pick a date and time (India time). The slot is confirmed once Dr. Kumar replies.</p>
+</div>
 <form id="booking">
 <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+<div class="two-fields">
 <label>Date<input name="date" type="date" required></label>
 <label>Time<input name="time" type="time" required></label>
+</div>
 <label>What would you like to discuss? (optional)<textarea name="topic" rows="3"></textarea></label>
 <div class="row">
 <button class="btn primary" type="submit" value="whatsapp">Request on WhatsApp</button>
@@ -424,12 +723,16 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 </form>
 <h2>Or reach me directly</h2>
 <p>Email: <a href="mailto:ajay@automationlabs.online">ajay@automationlabs.online</a><br>Call: <a href="tel:+919591377442">+91&nbsp;95913&nbsp;77442</a><br>WhatsApp: <a href="https://wa.me/919591377442" target="_blank" rel="noopener">Start a chat</a><br>LinkedIn: <a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">aolajaykumar</a></p>
-<p class="next"><a href="#intros">Next: SWIPE INTRODUCTIONS →</a></p>
+<div class="pager"><a class="prevlink" href="#articles">← ARTICLES</a><span class="count">8 of 9</span><a class="nextlink" href="#intros">Next: SWIPE INTRODUCTIONS →</a></div>
 </article>
 
 <article id="intros">
+<div class="hero">
 <h1>Copy. Paste. Introduce.</h1>
 <p class="subtitle">Ready blurbs you can drop into an email or text.</p>
+</div>
+<div class="cards">
+<section class="card">
 <h3>1. For a business owner</h3>
 <pre id="intro0">Dr. Kumar, meet [NAME].
 [NAME] runs [COMPANY] and wants to improve how the business runs.
@@ -438,6 +741,8 @@ h1,h2,h3{scroll-margin-top:calc(var(--head) + 40px)}
 
 I'll let you two take it from here.</pre>
 <p><button class="btn" type="button" data-copy="intro0">Copy</button></p>
+</section>
+<section class="card">
 <h3>2. For automation or software work</h3>
 <pre id="intro1">Dr. Kumar, meet [NAME].
 [NAME] runs [COMPANY] and is looking at automation, CRM or ERP, or connecting existing systems.
@@ -446,6 +751,8 @@ I'll let you two take it from here.</pre>
 
 I thought you two should talk.</pre>
 <p><button class="btn" type="button" data-copy="intro1">Copy</button></p>
+</section>
+<section class="card">
 <h3>3. Not sure where they fit</h3>
 <pre id="intro2">Dr. Kumar, meet [NAME].
 I thought the two of you should know each other.
@@ -454,9 +761,17 @@ I thought the two of you should know each other.
 
 I'll let you take it from here.</pre>
 <p><button class="btn" type="button" data-copy="intro2">Copy</button></p>
-
+</section>
+</div>
+<div class="pager"><a class="prevlink" href="#book">← BOOK A MEETING</a><span class="count">9 of 9</span></div>
 </article>
 </main>
+</div>
+
+<div class="actionbar">
+  <a class="btn primary" href="#book">Book a meeting</a>
+  <a class="btn" href="https://wa.me/919591377442" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
 <script>
@@ -499,48 +814,7 @@ const copy = async (text, button, label) => {
 document.querySelectorAll("[data-copy]").forEach(button => {
   button.addEventListener("click", () => copy(document.getElementById(button.dataset.copy).textContent, button, "Copy"));
 });
-const share = document.getElementById("share");
-share.addEventListener("click", () => {
-  if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
-  else copy(location.href, share, "Share");
-});
 
-document.getElementById("print").addEventListener("click", () => print());
-
-// toolbar: every control does something real
-const zoom = document.getElementById("zoom");
-const outline = document.getElementById("outline");
-const ruler = document.querySelector(".ruler");
-document.getElementById("back").addEventListener("click", () => history.back());
-document.getElementById("forward").addEventListener("click", () => history.forward());
-document.getElementById("tool-print").addEventListener("click", () => print());
-const copyLink = document.getElementById("tool-link");
-const linkIcon = copyLink.innerHTML;
-copyLink.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(location.href);
-    copyLink.textContent = "✓";
-    setTimeout(() => copyLink.innerHTML = linkIcon, 1500);
-  } catch {
-    prompt("Copy this link:", location.href);
-  }
-});
-zoom.addEventListener("change", () => {
-  pages.forEach(page => {
-    page.style.zoom = zoom.value;
-    page.classList.toggle("zoomed", zoom.value > 1);
-  });
-  ruler.style.maxWidth = 840 * zoom.value + "px";
-});
-const listHeadings = () => {
-  const headings = [...document.querySelector("article.act").querySelectorAll("h1, h2, h3")];
-  outline.replaceChildren(...headings.map((heading, i) => new Option(heading.textContent, i)));
-};
-outline.addEventListener("change", () => {
-  document.querySelector("article.act").querySelectorAll("h1, h2, h3")[outline.value].scrollIntoView({ behavior: "smooth" });
-});
-addEventListener("hashchange", listHeadings);
-listHeadings();
 
 const form = document.getElementById("booking");
 const today = new Date();
