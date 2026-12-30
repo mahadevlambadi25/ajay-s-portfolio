@@ -27,598 +27,352 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--navy:#172235;--navy2:#1f2c43;--royal:#3563d9;--blue:#3563d9;--electric:#8fb0ff;--light:#f5f6f8;--text:#172235;--muted:#5b677a;--slate:#64748b;--line:#e4e7ec;
-  --grad:linear-gradient(#3563d9,#3563d9);--shadow:0 1px 2px rgba(23,34,53,.05),0 6px 20px rgba(23,34,53,.05)}
+:root{--text:#1f1f1f;--muted:#5f6368;--line:#e1e3e6;--blue:#0b57d0;--tab:#d3e3fd;--canvas:#f9fbfd}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font:17px/1.65 'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#fff;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-ul,ol{list-style:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--electric);outline-offset:3px}
-::selection{background:var(--blue);color:#fff}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-h1,h2,h3{letter-spacing:-.025em;line-height:1.2}
-h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800}
-h3{font-size:1.15rem;font-weight:700}
-h4{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.grad{color:var(--royal)}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(23,34,53,.97);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo img{width:40px;height:40px}
-.logo b{display:block;font-size:1rem;line-height:1.25}
-.logo small{display:block;font-size:.8rem;color:#aab4c5;line-height:1.25}
-nav{display:flex;gap:4px}
-nav a{padding:8px 12px;border-radius:8px;font-size:.9rem;font-weight:600;color:#c5cddb;transition:background .2s,color .2s}
-nav a:hover,nav a.act{background:rgba(255,255,255,.1);color:#fff}
-header .menu{display:none}
-
-/* buttons */
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--text);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.3;cursor:pointer;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 18px rgba(23,34,53,.12)}
-.btn .ico{width:20px;height:20px}
-.btn.main{background:var(--royal);border-color:var(--royal);color:#fff}
-.btn.main:hover{background:#2c53b8;border-color:#2c53b8}
-.btn.glass{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
-.btn.glass:hover{border-color:#fff;background:rgba(255,255,255,.07)}
-
-/* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:96px 0 104px;background:radial-gradient(700px 520px at 82% 25%,rgba(53,99,217,.18),transparent 70%),var(--navy)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.5px);background-size:28px 28px;
-  -webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%)}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#d5dbe6;font-size:.85rem;font-weight:700}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--electric)}
-h1{font-size:clamp(3.2rem,8.4vw,6.4rem);font-weight:800;line-height:1;letter-spacing:-.045em;margin:24px 0 22px}
-h1 span{display:block;color:var(--electric);padding-bottom:.08em}
-.role{font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:700}
-.lead{margin:14px 0 32px;max-width:580px;color:#c5cddb;font-size:1.15rem}
-.facts{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:34px;color:#c5cddb;font-size:.92rem}
-.facts li{display:flex;align-items:center;gap:9px}
-.facts .ico{width:19px;height:19px;color:var(--electric)}
-.portrait{position:relative;justify-self:center;width:min(380px,100%)}
-.frame{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;padding:1px;background:rgba(255,255,255,.24);box-shadow:0 30px 60px rgba(5,10,20,.35)}
-.photo{position:relative;height:100%;overflow:hidden;border-radius:199px 199px 23px 23px;background:var(--navy2);display:grid;place-items:center}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mono{font-size:6.5rem;font-weight:700;letter-spacing:-.05em;color:#e8ecf4}
-.float{position:absolute;display:flex;align-items:center;gap:11px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.96);color:var(--text);font-size:.85rem;font-weight:700;line-height:1.35;box-shadow:0 12px 28px rgba(5,10,20,.28);animation:float 6s ease-in-out infinite}
-.float img{width:34px;height:34px}
-.float small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
-.float .ico{color:var(--blue)}
-.f1{left:-26px;bottom:88px}
-.f2{right:-18px;top:96px;animation-delay:-3s}
-@keyframes float{50%{transform:translateY(-10px)}}
-
-/* sections */
-section.band{padding:96px 0}
-.light{background:var(--light)}
-.head{max-width:760px;margin-bottom:48px}
-.kicker{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--blue);font-size:.82rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-.kicker::before{content:"";width:34px;height:3px;border-radius:3px;background:var(--grad)}
-.head p:not(.kicker){margin-top:16px;color:var(--muted);font-size:1.08rem}
-.head a,.textlink{color:var(--royal);font-weight:700;border-bottom:1px solid currentColor}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:#cfd5df;box-shadow:0 14px 32px rgba(23,34,53,.09)}
-.card p{color:var(--muted);font-size:.98rem}
-.badge{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;margin-bottom:20px;background:var(--light);color:var(--royal)}
-.card .badge .ico{width:23px;height:23px}
-.card h3{margin-bottom:8px}
-.g3{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
-.g4{display:grid;gap:20px;grid-template-columns:repeat(4,1fr)}
-.subhead{margin:64px 0 24px;color:var(--slate)}
-
-/* about */
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
-.about .head{margin-bottom:24px}
-.intro{font-size:1.3rem;line-height:1.6;font-weight:600}
-.about .text{margin:18px 0 30px;color:var(--muted);font-size:1.08rem}
-.panel{border-radius:16px;padding:32px;background:var(--light);border:1px solid var(--line)}
-.panel h4{color:var(--slate);margin-bottom:18px}
-.panel li{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-weight:600}
-.panel .ico{color:var(--royal)}
-.articles{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
-.articles .card{display:flex;gap:18px;align-items:flex-start;padding:22px}
-.articles .badge{margin:0;width:46px;height:46px}
-.articles h3{font-size:1.02rem;line-height:1.45}
-.articles .meta{display:block;margin-top:8px;font-size:.85rem;color:var(--muted);font-weight:600}
-.articles .meta b{color:var(--royal)}
-.articles .card>a{position:absolute;inset:0;border-radius:22px}
-.note{margin:-10px 0 22px;color:var(--muted);font-size:.92rem}
-
-/* dark band */
-.dark{color:#fff;background:var(--navy)}
-.dark .kicker{color:var(--electric)}
-.dark .head p:not(.kicker){color:#c5cddb}
-.products{display:grid;gap:22px;grid-template-columns:repeat(6,1fr)}
-.products .card{grid-column:span 2;background:var(--navy2);border-color:rgba(255,255,255,.1);box-shadow:none}
-.products .card:nth-child(n+4){grid-column:span 3}
-.products .card:hover{border-color:rgba(255,255,255,.3)}
-.products .card p{color:#c5cddb}
-.products .badge{background:rgba(255,255,255,.07);color:var(--electric)}
-.products h3{font-size:1.25rem}
-
-/* industries */
-.ind .card{padding:24px}
-.ind h3{font-size:1.05rem}
-.ind p{font-size:.93rem}
-
-/* workflows */
-#work .card{background:var(--light);box-shadow:none}
-#work .card:hover{background:#fff;box-shadow:0 14px 32px rgba(23,34,53,.09)}
-.tagline{display:inline-block;margin-bottom:18px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--slate);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.steps{margin-top:20px;counter-reset:s}
-.steps li{position:relative;display:flex;align-items:center;gap:13px;padding:6px 0;font-size:.95rem;font-weight:600}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-size:.82rem;font-weight:800;flex:none;position:relative;z-index:1}
-.steps li+li::after{content:"";position:absolute;left:13px;top:-8px;height:16px;width:2px;background:#c9d2e3}
-
-/* experience */
-.exp{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
-.timeline{position:relative;padding-left:40px;display:grid;gap:24px}
-.timeline::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;width:1px;background:#c9d0da}
-.timeline>li{position:relative}
-.timeline>li::before{content:"";position:absolute;left:-35px;top:32px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--royal)}
-.timeline .now{border-top:3px solid var(--royal)}
-.timeline .now h4{color:var(--royal)}
-.timeline .now h3{font-size:2rem;margin:8px 0 4px}
-.timeline .now .org{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:12px}
-.timeline h4{color:var(--slate);margin-bottom:8px}
-.group{margin-bottom:18px}
-.group h3{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.group h3 .ico{color:var(--blue)}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chips li{padding:7px 14px;border-radius:8px;background:var(--light);border:1px solid var(--line);font-size:.9rem;font-weight:600}
-
-/* projects */
-.project{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.project .top{padding:28px 28px 22px;border-bottom:1px solid var(--line)}
-.project .top h4{color:var(--royal);display:flex;align-items:center;gap:10px;min-height:2.6em}
-.project .top h3{font-size:1.7rem;margin:12px 0 0}
-.project .body{padding:26px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
-.project dt{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
-.project dd{color:var(--muted);font-size:.97rem}
-.project .result{margin-top:auto;padding:16px 18px;border-radius:10px;background:var(--light);border-left:3px solid var(--royal)}
-.project .result dd{color:var(--text);font-weight:800;font-size:1.1rem;line-height:1.4}
-
-/* contact */
-.contact{text-align:center}
-.contact .head{margin:0 auto 36px}
-.contact .kicker{justify-content:center}
-.contact h2{font-size:clamp(2.4rem,6vw,4.2rem)}
-.contact h2 .grad{color:var(--electric)}
-.contact .btns{justify-content:center}
-.contact .head a{color:#fff}
-.btn.wa{background:#fff;color:var(--navy);border-color:#fff}
-.intro-box{max-width:720px;margin:56px auto 0;text-align:left;padding:28px;border-radius:16px;background:var(--navy2);border:1px solid rgba(255,255,255,.1)}
-.intro-box h4{color:var(--electric);margin-bottom:14px}
-.intro-box pre{white-space:pre-wrap;font-family:inherit;font-size:.97rem;color:#d5e0f8;margin-bottom:20px}
-footer{background:#111a29;color:#aab4c5;padding:28px 0;font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a:hover{color:#fff}
-
-.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease,box-shadow .25s,border-color .25s}
-.js .reveal.in{opacity:1;transform:none}
-.js .card.reveal.in:hover{transform:translateY(-6px)}
-
-@media (max-width:1060px){
-  header .menu{display:inline-flex;padding:9px 18px;font-size:.92rem}
-  nav{display:none;width:100%;flex-direction:column;padding-bottom:14px;max-height:calc(100vh - 80px);overflow-y:auto}
-  nav.open{display:flex}
-  nav a{padding:12px 16px;border-radius:12px;font-size:1rem}
-  .g4{grid-template-columns:repeat(3,1fr)}
-}
+body{font:15px/1.6 Arial,Helvetica,sans-serif;color:var(--text);background:var(--canvas);overflow-wrap:break-word}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+header img{width:36px;height:36px}
+.title{flex:1;min-width:0;line-height:1.3}
+.title b{display:block;font-size:18px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title small{color:var(--muted)}
+.btn{display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid #747775;background:#fff;color:var(--blue);font:700 14px/1.3 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#eef3fc}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.share{background:#c2e7ff;border-color:#c2e7ff;color:#001d35}
+.toggle{display:none}
+.layout{display:flex;align-items:flex-start}
+nav{position:sticky;top:64px;width:280px;flex:none;height:calc(100vh - 64px);overflow-y:auto;padding:20px 16px 20px 0;background:#fff;border-right:1px solid var(--line)}
+nav p{padding:0 0 12px 24px;color:var(--muted)}
+nav a{display:flex;gap:10px;padding:10px 16px 10px 24px;margin-bottom:2px;border-radius:0 999px 999px 0;color:#444746;text-decoration:none;font-size:14px}
+nav a:hover{background:#f1f3f4}
+nav a.act{background:var(--tab);color:#041e49;font-weight:700}
+main{flex:1;min-width:0;padding:24px}
+article{max-width:816px;margin:0 auto 24px;padding:64px 72px;background:#fff;border:1px solid var(--line);min-height:calc(100vh - 112px);scroll-margin-top:80px}
+.js article{display:none}
+.js article.act{display:block;margin-bottom:0}
+h1{font-size:30px;line-height:1.25;margin-bottom:12px}
+h2{font-size:21px;line-height:1.3;margin:32px 0 12px}
+h3{font-size:16px;margin:20px 0 6px}
+p,ul,table,form,pre{margin-bottom:14px}
+ul{padding-left:24px}
+li{margin-bottom:4px}
+.subtitle{font-size:16px;font-weight:700}
+small{color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #000;padding:9px 11px;text-align:left;vertical-align:top;font-size:14px}
+.flow{padding:10px 14px;background:#f1f3f4;border-radius:6px;font-size:14px}
+pre{white-space:pre-wrap;font:inherit;padding:14px 16px;border-left:3px solid var(--tab);background:var(--canvas)}
+form{display:grid;gap:12px;max-width:460px}
+label{display:grid;gap:4px;font-size:13px;font-weight:700}
+input,textarea{width:100%;padding:9px 10px;border:1px solid #747775;border-radius:6px;font:15px Arial,Helvetica,sans-serif;color:var(--text)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.next{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:right;font-weight:700}
 @media (max-width:900px){
-  .hero .wrap,.about,.exp{grid-template-columns:1fr}
-  .g3,.g4{grid-template-columns:repeat(2,1fr)}
-  .products{grid-template-columns:repeat(2,1fr)}
-  .products .card,.products .card:nth-child(n+4){grid-column:span 1}
-  .products .card:last-child{grid-column:1/-1}
-  .portrait{width:min(340px,86%);margin-top:8px}
+  .toggle{display:inline-block;padding:8px 12px}
+  nav{position:fixed;left:0;z-index:9;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  nav.open{transform:none;visibility:visible}
+  main{padding:0}
+  article{margin:0;border:0;padding:28px 20px;min-height:calc(100vh - 64px)}
 }
-@media (max-width:640px){
-  body{font-size:16px}
-  section.band{padding:64px 0}
-  .hero{padding:52px 0 60px}
-  .g3,.g4,.articles,.products{grid-template-columns:1fr}
-  .products .card:last-child{grid-column:auto}
-  .btns .btn{flex:1 1 100%;justify-content:center}
-  .f1{left:-6px;bottom:34px}.f2{right:-6px;top:70px}
-  .mono{font-size:5rem}
+@media (max-width:600px){
+  header{gap:8px;padding:0 10px}
+  header img,.title small,.hide-s{display:none}
+  .title b{font-size:15px}
+  .btn{padding:8px 12px;font-size:13px}
+  h1{font-size:24px}
+  h2{font-size:18px}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{border:1px solid #000;margin-bottom:10px}
+  td{border:0;padding:6px 11px}
+  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
-.sprite{position:absolute}
-.subhead.first{margin-top:0}
-@media (max-width:640px){
-  .card{padding:22px}
-  .caps,.ind{gap:12px}
-  .caps .card,.ind .card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-content:start;padding:16px}
-  .caps .badge,.ind .badge{width:44px;height:44px;border-radius:13px;margin:0;grid-row:span 2}
-  .caps h3,.ind h3{margin-bottom:4px;font-size:1.02rem}
-  .caps p,.ind p{font-size:.92rem;line-height:1.55}
-  .project{padding:0}
-  .articles .card{padding:16px;gap:14px}
-}
-
-/* compact type and spacing */
-body{font-size:16px}
-h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:20px 0 18px}
-h2,.contact h2{font-size:clamp(1.65rem,3vw,2.3rem)}
-h3{font-size:1.05rem}
-section.band{padding:72px 0}
-.hero{padding:64px 0 72px}
-.role{font-size:clamp(1.1rem,1.8vw,1.3rem)}
-.lead{font-size:1.05rem;margin:12px 0 26px}
-.portrait{width:min(320px,100%)}
-.mono{font-size:5rem}
-.head{margin-bottom:36px}
-.head p:not(.kicker){font-size:1rem;margin-top:12px}
-.intro{font-size:1.15rem}
-.about .text{font-size:1rem}
-.card{padding:22px;border-radius:14px}
-.card p{font-size:.93rem}
-.badge{width:42px;height:42px;border-radius:10px;margin-bottom:14px}
-.products h3{font-size:1.1rem}
-.timeline .now h3{font-size:1.5rem}
-.subhead{margin:44px 0 20px}
-.btn{padding:11px 20px;font-size:.93rem}
-.contact{text-align:left}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.contact .head{margin:0 0 28px}
-.contact .kicker,.contact .btns{justify-content:flex-start}
-.book{background:#fff;color:var(--text);border-radius:16px;padding:28px;display:grid;gap:14px;scroll-margin-top:90px}
-.book h3{display:flex;align-items:center;gap:10px;font-size:1.2rem}
-.book h3 .ico{color:var(--royal)}
-.book p{color:var(--muted);font-size:.9rem;margin-top:-6px}
-.book label{display:grid;gap:6px;font-size:.85rem;font-weight:700}
-.book input,.book textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--light);color:var(--text);font:500 1rem/1.4 inherit;font-family:inherit}
-.book input:focus,.book textarea:focus{outline:2px solid var(--royal);outline-offset:1px;background:#fff}
-.book textarea{resize:vertical}
-.book .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.book .btns{gap:10px}
-.book .btns .btn{flex:1 1 180px;justify-content:center}
-.book[hidden]{display:none}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px}.portrait{width:min(280px,80%)}}
-@media (max-width:640px){
-  body{font-size:15px}
-  section.band{padding:48px 0}
-  .hero{padding:40px 0 52px}
-  h1{font-size:2.6rem}
-  .card{padding:18px}
-  .book{padding:20px}
-  .contact .btns#links .btn{flex:1 1 calc(50% - 8px);justify-content:center;padding:11px 10px}
-}
-
-/* motion: only for visitors who have not asked to reduce it */
-.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--royal);transform:scaleX(0);transform-origin:left}
-@media (prefers-reduced-motion:no-preference){
-  .js .reveal{transform:none;transition:transform .25s,box-shadow .25s,border-color .25s}
-  .js .reveal.in{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
-  .hero .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
-  .hero .wrap>div:first-child>:nth-child(2){animation-delay:.1s}
-  .hero .wrap>div:first-child>:nth-child(3){animation-delay:.2s}
-  .hero .wrap>div:first-child>:nth-child(4){animation-delay:.3s}
-  .hero .wrap>div:first-child>:nth-child(5){animation-delay:.4s}
-  .hero .wrap>div:first-child>:nth-child(6){animation-delay:.5s}
-  .portrait{animation:zoom 1s cubic-bezier(.2,.7,.2,1) .2s backwards}
-  .hero::before{animation:drift 18s linear infinite}
-  .pill i{animation:pulse 2.4s ease-out infinite}
-  .js .head.in .kicker::before,.js .reveal.in .head .kicker::before{animation:grow .8s ease .25s backwards}
-  .js .steps li{opacity:0}
-  .js .reveal.in .steps li{opacity:1;animation:rise .5s ease backwards}
-  .js .reveal.in .steps li:nth-child(1){animation-delay:.25s}
-  .js .reveal.in .steps li:nth-child(2){animation-delay:.37s}
-  .js .reveal.in .steps li:nth-child(3){animation-delay:.49s}
-  .js .reveal.in .steps li:nth-child(4){animation-delay:.61s}
-  .js .reveal.in .steps li:nth-child(5){animation-delay:.73s}
-  .badge .ico{transition:transform .3s}
-  .card:hover .badge .ico{transform:scale(1.18) rotate(-6deg)}
-  .chips li{transition:transform .2s,border-color .2s}
-  .chips li:hover{transform:translateY(-2px);border-color:var(--royal)}
-  .panel li{transition:padding-left .2s,color .2s}
-  .panel li:hover{padding-left:8px;color:var(--royal)}
-  .btn{position:relative;overflow:hidden}
-  .btn.main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
-  .btn.main:hover::after{left:130%;transition:left .6s ease}
-}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-@keyframes zoom{from{opacity:0;transform:scale(.92)}}
-@keyframes grow{from{width:0}}
-@keyframes drift{to{background-position:28px 56px}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,176,255,.7)}100%{box-shadow:0 0 0 10px rgba(143,176,255,0)}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true">
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3.5 3 8.5 3 12 0v-4.5M22 9v6"/></symbol>
-<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L3 9m0-5v5h5M4 13a8 8 0 0 0 14.500 4.500L21 15m0 5v-5h-5"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.600M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
-<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.500"/><rect x="15" y="15" width="6" height="6" rx="1.500"/><path d="M9 6h7a2 2 0 0 1 2 2v7M15 18H8a2 2 0 0 1-2-2V9"/></symbol>
-<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9.500 17h5M2 13v3M22 13v3"/></symbol>
-<symbol id="i-api" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.500l9 5 9-5"/></symbol>
-<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18z"/></symbol>
-<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.500" rx="8" ry="3"/><path d="M4 5.500v13c0 1.700 3.600 3 8 3s8-1.300 8-3v-13M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></symbol>
-<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 13h8M8 17h6"/></symbol>
-<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.500a8.400 8.400 0 0 1-12.300 7.400L3 21l2-5.500A8.500 8.500 0 1 1 21 11.500z"/><path d="M8.500 11.500h.1M12.500 11.500h.1M16.500 11.500h.1"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9z"/></symbol>
-<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
-<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.500l7 3 3 7zM10 13.500L21 3"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L20 7a2.100 2.100 0 0 0-3-3L5 16zM14 7l3 3"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
-<symbol id="i-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
-<symbol id="i-hotel" viewBox="0 0 24 24"><path d="M3 21V4h12v17M15 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></symbol>
-<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.500 12h11L21 8H6.200"/><circle cx="9" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/></symbol>
-<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></symbol>
-<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h4l10 5V5L7 10zM20 9a4 4 0 0 1 0 6M7 14l1.500 6H11"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.1M12 17v-6M12 13.500c0-3.500 5-3.500 5 0V17"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/></symbol>
-<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-</svg>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="#top"><img src="images/company-logo.webp" alt="" width="40" height="40"><span><b>Dr. Ajay Kumar</b><small>AI Automation Labs</small></span></a>
-    <button class="btn glass menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#products">Products</a>
-      <a href="#industries">Industries</a>
-      <a href="#work">Workflows</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-  <div class="progress" aria-hidden="true"></div>
+  <button class="btn toggle" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Document tabs">☰</button>
+  <img src="images/company-logo.webp" alt="AI Automation Labs logo" width="36" height="36">
+  <div class="title"><b>The Dr. Ajay Kumar Connection Guide</b><small>AI Automation Labs</small></div>
+  <a class="btn hide-s" href="#book">Book a meeting</a>
+  <button class="btn share" type="button" id="share">Share</button>
 </header>
 
-<main id="top">
+<div class="layout">
+<nav id="tabs">
+  <p>Document tabs</p>
+  <a href="#start"><span aria-hidden="true">⭐</span>START HERE</a>
+  <a href="#about"><span aria-hidden="true">👤</span>ABOUT + EXPERIENCE</a>
+  <a href="#services"><span aria-hidden="true">📈</span>SERVICES</a>
+  <a href="#products"><span aria-hidden="true">🧩</span>PRODUCTS + SOLUTIONS</a>
+  <a href="#industries"><span aria-hidden="true">🏭</span>INDUSTRIES</a>
+  <a href="#workflows"><span aria-hidden="true">⚙️</span>EXAMPLE WORKFLOWS</a>
+  <a href="#articles"><span aria-hidden="true">✍️</span>ARTICLES</a>
+  <a href="#book"><span aria-hidden="true">📅</span>BOOK A MEETING</a>
+  <a href="#intros"><span aria-hidden="true">✉️</span>SWIPE INTRODUCTIONS</a>
+</nav>
 
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="pill"><i></i>AI · Automation · Connected Systems</p>
-      <h1>Dr. Ajay <span>Kumar</span></h1>
-      <p class="role">Founder &amp; CEO, AI Automation Labs</p>
-      <p class="lead">Helping businesses drive digital transformation with AI, Automation &amp; Connected Systems.</p>
-      <div class="btns">
-        <a class="btn main" href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>Connect on LinkedIn</a>
-        <a class="btn glass" href="#book"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Book a meeting</a>
-      </div>
-      <ul class="facts">
-        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Greater Bengaluru Area</li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg>R. V. College of Engineering</li>
-      </ul>
-    </div>
-    <div class="portrait">
-      <div class="frame"><div class="photo" id="photo"><span class="mono" aria-hidden="true">AK</span></div></div>
-      <div class="float f1"><img src="images/company-logo.webp" alt="AI Automation Labs logo" width="34" height="34"><span>AI Automation Labs<small>Founder &amp; CEO</small></span></div>
-      <div class="float f2"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span>AI &amp; Automation</span></div>
-    </div>
-  </div>
-</section>
+<main>
+<article id="start">
+<h1>The Dr. Ajay Kumar Connection Guide</h1>
+<p class="subtitle">Know a business owner who should meet me? Start here.</p>
+<p><strong>Founder &amp; CEO of AI Automation Labs, based in the Greater Bengaluru Area. I work with founders, CEOs and leadership teams, helping businesses drive digital transformation with AI, Automation &amp; Connected Systems.</strong></p>
+<p>If you're reading this, someone thought a conversation between us would be useful. You don't need to decide whether someone is a perfect fit. If a business owner comes to mind, make the introduction.</p>
+<h2>WHO TO INTRODUCE (30-second guide)</h2>
+<table>
+<thead><tr><th scope="col">Who they are</th><th scope="col">What they need</th><th scope="col">Where to send them</th></tr></thead>
+<tbody>
+<tr><td data-label="Who they are">Founder, CEO or leadership team</td><td data-label="What they need">Digital transformation, automation and connected systems</td><td data-label="Where to send them">Book a meeting:<br><a href="#book">Pick a date and time</a></td></tr>
+<tr><td data-label="Who they are">Business in one of our industries</td><td data-label="What they need"><a href="#industries">Clinics, hotels, real estate, education, e-commerce and more</a></td><td data-label="Where to send them">Company website:<br><a href="https://automationlabs.online/" target="_blank" rel="noopener">automationlabs.online</a></td></tr>
+<tr><td data-label="Who they are">Anyone you think I should know</td><td data-label="What they need">A conversation</td><td data-label="Where to send them">LinkedIn:<br><a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">Dr. Ajay Kumar</a></td></tr>
+</tbody>
+</table>
+<p>Fastest way to connect us: copy an intro from the <a href="#intros">Swipe Introductions</a> tab into an email to both of us (<a href="mailto:ajay@automationlabs.online">ajay@automationlabs.online</a>), or WhatsApp <a href="https://wa.me/919591377442" target="_blank" rel="noopener">+91 95913 77442</a>.</p>
+<p class="next"><a href="#about">Next: ABOUT + EXPERIENCE →</a></p>
+</article>
 
-<section class="band" id="about">
-  <div class="wrap">
-    <div class="about">
-      <div class="reveal">
-        <div class="head"><p class="kicker">About</p><h2>About Dr. Ajay Kumar</h2></div>
-        <p class="intro">Dr. Ajay Kumar is the Founder &amp; CEO of AI Automation Labs. His professional focus is helping businesses drive digital transformation with <span class="grad">AI, Automation &amp; Connected Systems</span>.</p>
-        <p class="text">He works with founders, CEOs and leadership teams, and is based in the Greater Bengaluru Area. He also writes on LinkedIn about using AI in business, productivity, decision bottlenecks and growth.</p>
-        <div class="btns">
-          <a class="btn main" href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>View LinkedIn profile</a>
-          <a class="btn" href="https://theuncharted.show/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Blog: theuncharted.show</a>
-        </div>
-      </div>
-      <aside class="panel reveal">
-        <h4>Professional interests</h4>
-        <ul>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AI in business</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-flow"/></svg>Business automation</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg>Productivity</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Decision-making</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>Startups</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Business growth</li>
-        </ul>
-      </aside>
-    </div>
+<article id="about">
+<h1>About Dr. Ajay Kumar</h1>
+<p>Dr. Ajay Kumar is the Founder &amp; CEO of AI Automation Labs. He works with founders, CEOs and leadership teams, and writes on LinkedIn about using AI in business, productivity, decision bottlenecks and growth.</p>
+<h2>Experience</h2>
+<p><strong>Founder &amp; CEO, AI Automation Labs</strong><br>The company works on digital transformation, AI and intelligent automation, CRM and ERP solutions, custom software, system integration and business intelligence.</p>
+<h2>Education</h2>
+<p>R. V. College of Engineering, Bangalore</p>
+<h2>Areas of expertise</h2>
+<h3>Consulting</h3>
+<ul>
+<li>Business Consulting</li>
+<li>Management Consulting</li>
+<li>IT Consulting</li>
+</ul>
+<h3>Technology</h3>
+<ul>
+<li>Cybersecurity</li>
+<li>Computer Networking</li>
+</ul>
+<h3>Leadership &amp; Coaching</h3>
+<ul>
+<li>Executive Coaching</li>
+<li>Leadership Development</li>
+<li>Training</li>
+<li>Public Speaking</li>
+<li>Life Coaching</li>
+</ul>
+<p><a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">Full profile on LinkedIn</a> · <a href="https://theuncharted.show/" target="_blank" rel="noopener">Blog: theuncharted.show</a></p>
+<p class="next"><a href="#services">Next: SERVICES →</a></p>
+</article>
 
-    <h4 class="subhead">Articles on LinkedIn</h4>
-    <p class="note">Titles appear as published on LinkedIn. They are article headlines, not stated results or guarantees.</p>
-    <div class="articles">
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Your degree might be a scandal - Why real world skills matter!</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-06-21">21 Jun 2026</time></span></div><a href="https://www.linkedin.com/pulse/your-degree-might-scandal-why-real-world-skills-matter-kumar-jxtxf" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Your degree might be a scandal - Why real world skills matter!"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Create Value with your Business</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-06-05">5 Jun 2026</time></span></div><a href="https://www.linkedin.com/pulse/create-value-your-business-dr-ajay-kumar-mc7qf" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Create Value with your Business"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Being Busy Vs Being Productive - The shocking truth that will change the way you look at work!</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-05-27">27 May 2026</time></span></div><a href="https://www.linkedin.com/pulse/being-busy-vs-productive-shocking-truth-change-way-you-kumar-aqojf" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Being Busy Vs Being Productive - The shocking truth that will change the way you look at work!"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Increase your Revenue upto 18% with this simple implementation!</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-05-24">24 May 2026</time></span></div><a href="https://www.linkedin.com/pulse/increase-your-revenue-upto-18-simple-implementation-dr-ajay-kumar-lbw2f" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Increase your Revenue upto 18% with this simple implementation!"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Stop adding more AI Tools before you read this!</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-05-13">13 May 2026</time></span></div><a href="https://www.linkedin.com/pulse/stop-adding-more-ai-tools-before-you-read-dr-ajay-kumar-ivzic" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Stop adding more AI Tools before you read this!"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Protect your Time - Avoiding the Decision Bottleneck</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-05-01">1 May 2026</time></span></div><a href="https://www.linkedin.com/pulse/protect-your-time-avoiding-decision-bottleneck-dr-ajay-kumar-dfaac" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Protect your Time - Avoiding the Decision Bottleneck"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>The shocking Bottleneck in YOUR Startups could be YOU - and how it can be resolved</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-04-27">27 Apr 2026</time></span></div><a href="https://www.linkedin.com/pulse/unsettling-bottleneck-most-startups-how-can-resolved-dr-ajay-kumar-lztnc" target="_blank" rel="noopener" aria-label="Read on LinkedIn: The shocking Bottleneck in YOUR Startups could be YOU - and how it can be resolved"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>Why your Reach-outs can actually be losing you Revenue!</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-04-18">18 Apr 2026</time></span></div><a href="https://www.linkedin.com/pulse/why-your-reach-outs-can-actually-losing-you-revenue-dr-ajay-kumar-hadgc" target="_blank" rel="noopener" aria-label="Read on LinkedIn: Why your Reach-outs can actually be losing you Revenue!"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>AI Is NOT taking over your JOB! (The Shocking truth about the future)</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-04-16">16 Apr 2026</time></span></div><a href="https://www.linkedin.com/pulse/ai-taking-over-your-job-shocking-truth-future-dr-ajay-kumar-hosic" target="_blank" rel="noopener" aria-label="Read on LinkedIn: AI Is NOT taking over your JOB! (The Shocking truth about the future)"></a></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><h3>AI Automations for Business Growth</h3><span class="meta"><b>LinkedIn article</b> · <time datetime="2026-04-15">15 Apr 2026</time></span></div><a href="https://www.linkedin.com/pulse/ai-automations-business-growth-dr-ajay-kumar-xrofc" target="_blank" rel="noopener" aria-label="Read on LinkedIn: AI Automations for Business Growth"></a></article>
-    </div>
-  </div>
-</section>
+<article id="services">
+<h1>Services</h1>
+<p class="subtitle">AI Automation Labs connects business software, automates repetitive daily tasks and builds custom systems that scale.</p>
+<h3>1. Digital Transformation</h3>
+<p>Modernising legacy processes and connecting operations, from first assessment through to production rollout.</p>
+<h3>2. AI &amp; Intelligent Automation</h3>
+<p>AI agents and automated workflows that take over repetitive daily tasks, with escalation to people when needed.</p>
+<h3>3. CRM &amp; ERP Solutions</h3>
+<p>Custom CRM and ERP systems, including inventory sync across branches and full audit trails.</p>
+<h3>4. Custom Software Development</h3>
+<p>Software built around the way a business works, designed to scale as it grows.</p>
+<h3>5. System Integration</h3>
+<p>Connecting existing tools such as SAP, Oracle, Tally and Salesforce so data is not entered twice.</p>
+<h3>6. Business Intelligence</h3>
+<p>Dashboards, anomaly detection and daily summaries that give leaders a clear view of operations.</p>
+<h2>12 capabilities</h2>
+<table>
+<thead><tr><th scope="col">Capability</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Capability"><strong>Workflow Automation</strong></td><td data-label="What it does">Routine steps move from one stage to the next without manual follow-up.</td></tr>
+<tr><td data-label="Capability"><strong>RPA Solutions</strong></td><td data-label="What it does">Software robots handle repetitive, rule-based work such as data entry.</td></tr>
+<tr><td data-label="Capability"><strong>API Integration</strong></td><td data-label="What it does">Applications exchange data directly with one another.</td></tr>
+<tr><td data-label="Capability"><strong>Business Process Management</strong></td><td data-label="What it does">Processes are mapped, tracked and improved from start to finish.</td></tr>
+<tr><td data-label="Capability"><strong>Cloud Automation</strong></td><td data-label="What it does">Cloud tasks and services run on schedules and triggers.</td></tr>
+<tr><td data-label="Capability"><strong>Data Pipeline Automation</strong></td><td data-label="What it does">Data is collected, cleaned and delivered where it is needed.</td></tr>
+<tr><td data-label="Capability"><strong>Enterprise AI Agents</strong></td><td data-label="What it does">AI agents carry out multi-step tasks within defined guardrails.</td></tr>
+<tr><td data-label="Capability"><strong>Document Intelligence</strong></td><td data-label="What it does">Information is read from invoices, forms and PDFs into business systems.</td></tr>
+<tr><td data-label="Capability"><strong>Predictive Business Intelligence</strong></td><td data-label="What it does">Historical data is used to anticipate trends and flag risks.</td></tr>
+<tr><td data-label="Capability"><strong>Conversational AI</strong></td><td data-label="What it does">Chat and voice assistants answer questions and capture requests.</td></tr>
+<tr><td data-label="Capability"><strong>Computer Vision</strong></td><td data-label="What it does">Images and video are analysed to identify and check items.</td></tr>
+<tr><td data-label="Capability"><strong>AI Recommendation Engines</strong></td><td data-label="What it does">Relevant products or next actions are suggested from data.</td></tr>
+</tbody>
+</table>
+<p class="next"><a href="#products">Next: PRODUCTS + SOLUTIONS →</a></p>
+</article>
 
-<section class="band light" id="services">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker">AI Automation Labs</p>
-      <h2>Services</h2>
-      <p>AI Automation Labs connects business software, automates repetitive daily tasks and builds custom systems that scale.</p>
-    </div>
-    <div class="g3">
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></span><h3>Digital Transformation</h3><p>Modernising legacy processes and connecting operations, from first assessment through to production rollout.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span><h3>AI &amp; Intelligent Automation</h3><p>AI agents and automated workflows that take over repetitive daily tasks, with escalation to people when needed.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><h3>CRM &amp; ERP Solutions</h3><p>Custom CRM and ERP systems, including inventory sync across branches and full audit trails.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Custom Software Development</h3><p>Software built around the way a business works, designed to scale as it grows.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span><h3>System Integration</h3><p>Connecting existing tools such as SAP, Oracle, Tally and Salesforce so data is not entered twice.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Business Intelligence</h3><p>Dashboards, anomaly detection and daily summaries that give leaders a clear view of operations.</p></article>
-    </div>
-    <h4 class="subhead">12 capabilities</h4>
-    <div class="g4 caps">
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-flow"/></svg></span><h3>Workflow Automation</h3><p>Routine steps move from one stage to the next without manual follow-up.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><h3>RPA Solutions</h3><p>Software robots handle repetitive, rule-based work such as data entry.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-api"/></svg></span><h3>API Integration</h3><p>Applications exchange data directly with one another.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Business Process Management</h3><p>Processes are mapped, tracked and improved from start to finish.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg></span><h3>Cloud Automation</h3><p>Cloud tasks and services run on schedules and triggers.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Data Pipeline Automation</h3><p>Data is collected, cleaned and delivered where it is needed.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></span><h3>Enterprise AI Agents</h3><p>AI agents carry out multi-step tasks within defined guardrails.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>Document Intelligence</h3><p>Information is read from invoices, forms and PDFs into business systems.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></span><h3>Predictive Business Intelligence</h3><p>Historical data is used to anticipate trends and flag risks.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Conversational AI</h3><p>Chat and voice assistants answer questions and capture requests.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></span><h3>Computer Vision</h3><p>Images and video are analysed to identify and check items.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span><h3>AI Recommendation Engines</h3><p>Relevant products or next actions are suggested from data.</p></article>
-    </div>
-  </div>
-</section>
+<article id="products">
+<h1>Products &amp; Solutions</h1>
+<table>
+<thead><tr><th scope="col">Product</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Product"><strong>AI Conversational Voice Agent</strong></td><td data-label="What it does">Handles inbound calls, qualifies leads, books appointments, syncs to CRM and escalates to people.</td></tr>
+<tr><td data-label="Product"><strong>WhatsApp Marketing Platform</strong></td><td data-label="What it does">Uses the official WhatsApp Cloud API for broadcasts, order booking, payment links and customer support.</td></tr>
+<tr><td data-label="Product"><strong>Lead Generation Platform</strong></td><td data-label="What it does">B2B prospect sourcing, email and WhatsApp outreach, and automated lead scoring.</td></tr>
+<tr><td data-label="Product"><strong>AI Content Creation</strong></td><td data-label="What it does">Part of the AI Automation Labs product range. Contact us for details.</td></tr>
+<tr><td data-label="Product"><strong>AI Business Automation Platform</strong></td><td data-label="What it does">Connects business software and automates repetitive daily work.</td></tr>
+</tbody>
+</table>
+<p class="next"><a href="#industries">Next: INDUSTRIES →</a></p>
+</article>
 
-<section class="band dark" id="products">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker">AI Automation Labs</p>
-      <h2>Products &amp; Solutions</h2>
-      <p>Platforms from the company for calls, messaging, leads, content and automation.</p>
-    </div>
-    <div class="products">
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span><h3>AI Conversational Voice Agent</h3><p>Handles inbound calls, qualifies leads, books appointments, syncs to CRM and escalates to people.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span><h3>WhatsApp Marketing Platform</h3><p>Uses the official WhatsApp Cloud API for broadcasts, order booking, payment links and customer support.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><h3>Lead Generation Platform</h3><p>B2B prospect sourcing, email and WhatsApp outreach, and automated lead scoring.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span><h3>AI Content Creation</h3><p>Part of the AI Automation Labs product range. Contact us for details.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></span><h3>AI Business Automation Platform</h3><p>Connects business software and automates repetitive daily work.</p></article>
-    </div>
-  </div>
-</section>
+<article id="industries">
+<h1>Industries We Serve</h1>
+<table>
+<thead><tr><th scope="col">Industry</th><th scope="col">Typical needs</th></tr></thead>
+<tbody>
+<tr><td data-label="Industry"><strong>Hospitals and Dental Clinics</strong></td><td data-label="Typical needs">Appointment booking, patient enquiries and reminders.</td></tr>
+<tr><td data-label="Industry"><strong>Hotels and Resorts</strong></td><td data-label="Typical needs">Reservation enquiries, guest messaging and follow-up.</td></tr>
+<tr><td data-label="Industry"><strong>Real Estate</strong></td><td data-label="Typical needs">Lead capture, site-visit scheduling and follow-up.</td></tr>
+<tr><td data-label="Industry"><strong>Schools and Colleges</strong></td><td data-label="Typical needs">Admission enquiries, notices and fee reminders.</td></tr>
+<tr><td data-label="Industry"><strong>E-commerce Businesses</strong></td><td data-label="Typical needs">Order updates, customer support and stock sync.</td></tr>
+<tr><td data-label="Industry"><strong>Legal Consultants</strong></td><td data-label="Typical needs">Client intake, document handling and deadlines.</td></tr>
+<tr><td data-label="Industry"><strong>Marketing Agencies</strong></td><td data-label="Typical needs">Lead pipelines, content workflows and reporting.</td></tr>
+<tr><td data-label="Industry"><strong>Local Service Providers</strong></td><td data-label="Typical needs">Call handling, bookings and payment reminders.</td></tr>
+</tbody>
+</table>
+<p class="next"><a href="#workflows">Next: EXAMPLE WORKFLOWS →</a></p>
+</article>
 
-<section class="band light" id="industries">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker">AI Automation Labs</p>
-      <h2>Industries We Serve</h2>
-    </div>
-    <div class="g4 ind">
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-health"/></svg></span><h3>Hospitals and Dental Clinics</h3><p>Typical needs: appointment booking, patient enquiries and reminders.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-hotel"/></svg></span><h3>Hotels and Resorts</h3><p>Typical needs: reservation enquiries, guest messaging and follow-up.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></span><h3>Real Estate</h3><p>Typical needs: lead capture, site-visit scheduling and follow-up.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg></span><h3>Schools and Colleges</h3><p>Typical needs: admission enquiries, notices and fee reminders.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg></span><h3>E-commerce Businesses</h3><p>Typical needs: order updates, customer support and stock sync.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><h3>Legal Consultants</h3><p>Typical needs: client intake, document handling and deadlines.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg></span><h3>Marketing Agencies</h3><p>Typical needs: lead pipelines, content workflows and reporting.</p></article>
-      <article class="card reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Local Service Providers</h3><p>Typical needs: call handling, bookings and payment reminders.</p></article>
-    </div>
-  </div>
-</section>
+<article id="workflows">
+<h1>What an automation looks like</h1>
+<p class="subtitle">Illustrative examples only. These are not completed client projects or results.</p>
+<h3>Enquiry to booked call</h3>
+<p>No enquiry waits until tomorrow.</p>
+<p class="flow">Form submitted → AI qualifies → WhatsApp reply → Calendar booking → CRM updated</p>
+<h3>Invoice to accounts sheet</h3>
+<p>No more typing bills by hand.</p>
+<p class="flow">Email PDF arrives → AI reads it → Human check → Sheet updated → Reminder set</p>
+<h3>Old leads revival</h3>
+<p>Use the list you already paid to build.</p>
+<p class="flow">Old contacts → Segment → Draft message → Approve → Send</p>
+<h3>Support inbox triage</h3>
+<p>Urgent messages reach the right person first.</p>
+<p class="flow">Inbox → AI sorts → Draft answer → Team approves</p>
+<h3>Content pipeline</h3>
+<p>One idea, ready for every channel.</p>
+<p class="flow">Idea → AI drafts → Review → Schedule posts</p>
+<h3>Morning business summary</h3>
+<p>Know the day before it starts.</p>
+<p class="flow">Sales and tasks → AI summary → Email at 9 AM</p>
+<p class="next"><a href="#articles">Next: ARTICLES →</a></p>
+</article>
 
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker">Example workflows</p>
-      <h2>What an automation looks like</h2>
-      <p>Illustrative examples only. These are not completed client projects or results.</p>
-    </div>
-    <div class="g3">
-      <article class="card reveal"><span class="tagline">Illustrative example</span><h3>Enquiry to booked call</h3><p>No enquiry waits until tomorrow.</p><ol class="steps"><li>Form submitted</li><li>AI qualifies</li><li>WhatsApp reply</li><li>Calendar booking</li><li>CRM updated</li></ol></article>
-      <article class="card reveal"><span class="tagline">Illustrative example</span><h3>Invoice to accounts sheet</h3><p>No more typing bills by hand.</p><ol class="steps"><li>Email PDF arrives</li><li>AI reads it</li><li>Human check</li><li>Sheet updated</li><li>Reminder set</li></ol></article>
-      <article class="card reveal"><span class="tagline">Illustrative example</span><h3>Old leads revival</h3><p>Use the list you already paid to build.</p><ol class="steps"><li>Old contacts</li><li>Segment</li><li>Draft message</li><li>Approve</li><li>Send</li></ol></article>
-      <article class="card reveal"><span class="tagline">Illustrative example</span><h3>Support inbox triage</h3><p>Urgent messages reach the right person first.</p><ol class="steps"><li>Inbox</li><li>AI sorts</li><li>Draft answer</li><li>Team approves</li></ol></article>
-      <article class="card reveal"><span class="tagline">Illustrative example</span><h3>Content pipeline</h3><p>One idea, ready for every channel.</p><ol class="steps"><li>Idea</li><li>AI drafts</li><li>Review</li><li>Schedule posts</li></ol></article>
-      <article class="card reveal"><span class="tagline">Illustrative example</span><h3>Morning business summary</h3><p>Know the day before it starts.</p><ol class="steps"><li>Sales and tasks</li><li>AI summary</li><li>Email at 9 AM</li></ol></article>
-    </div>
-  </div>
-</section>
+<article id="articles">
+<h1>Articles on LinkedIn</h1>
+<p class="subtitle">Titles appear as published. They are article headlines, not stated results or guarantees.</p>
+<ul>
+<li><a href="https://www.linkedin.com/pulse/your-degree-might-scandal-why-real-world-skills-matter-kumar-jxtxf" target="_blank" rel="noopener">Your degree might be a scandal - Why real world skills matter!</a><br><small><time datetime="2026-06-21">21 Jun 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/create-value-your-business-dr-ajay-kumar-mc7qf" target="_blank" rel="noopener">Create Value with your Business</a><br><small><time datetime="2026-06-05">5 Jun 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/being-busy-vs-productive-shocking-truth-change-way-you-kumar-aqojf" target="_blank" rel="noopener">Being Busy Vs Being Productive - The shocking truth that will change the way you look at work!</a><br><small><time datetime="2026-05-27">27 May 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/increase-your-revenue-upto-18-simple-implementation-dr-ajay-kumar-lbw2f" target="_blank" rel="noopener">Increase your Revenue upto 18% with this simple implementation!</a><br><small><time datetime="2026-05-24">24 May 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/stop-adding-more-ai-tools-before-you-read-dr-ajay-kumar-ivzic" target="_blank" rel="noopener">Stop adding more AI Tools before you read this!</a><br><small><time datetime="2026-05-13">13 May 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/protect-your-time-avoiding-decision-bottleneck-dr-ajay-kumar-dfaac" target="_blank" rel="noopener">Protect your Time - Avoiding the Decision Bottleneck</a><br><small><time datetime="2026-05-01">1 May 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/unsettling-bottleneck-most-startups-how-can-resolved-dr-ajay-kumar-lztnc" target="_blank" rel="noopener">The shocking Bottleneck in YOUR Startups could be YOU - and how it can be resolved</a><br><small><time datetime="2026-04-27">27 Apr 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/why-your-reach-outs-can-actually-losing-you-revenue-dr-ajay-kumar-hadgc" target="_blank" rel="noopener">Why your Reach-outs can actually be losing you Revenue!</a><br><small><time datetime="2026-04-18">18 Apr 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/ai-taking-over-your-job-shocking-truth-future-dr-ajay-kumar-hosic" target="_blank" rel="noopener">AI Is NOT taking over your JOB! (The Shocking truth about the future)</a><br><small><time datetime="2026-04-16">16 Apr 2026</time></small></li>
+<li><a href="https://www.linkedin.com/pulse/ai-automations-business-growth-dr-ajay-kumar-xrofc" target="_blank" rel="noopener">AI Automations for Business Growth</a><br><small><time datetime="2026-04-15">15 Apr 2026</time></small></li>
+</ul>
+<p class="next"><a href="#book">Next: BOOK A MEETING →</a></p>
+</article>
 
-<section class="band light" id="experience">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker">Experience</p>
-      <h2>Professional Experience</h2>
-    </div>
-    <div class="exp">
-      <ol class="timeline">
-        <li class="card now reveal"><h4>Current role</h4><h3>Founder &amp; CEO</h3><p class="org">AI Automation Labs</p><p>The company works on digital transformation, AI and intelligent automation, CRM and ERP solutions, custom software, system integration and business intelligence.</p></li>
-        <li class="card reveal"><h4>Education</h4><h3>R. V. College of Engineering</h3><p>Bangalore</p></li>
-      </ol>
-      <div>
-        <h4 class="subhead first">Areas of expertise</h4>
-        <div class="card group reveal"><h3><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Consulting</h3><ul class="chips"><li>Business Consulting</li><li>Management Consulting</li><li>IT Consulting</li></ul></div>
-        <div class="card group reveal"><h3><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Technology</h3><ul class="chips"><li>Cybersecurity</li><li>Computer Networking</li></ul></div>
-        <div class="card group reveal"><h3><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Leadership &amp; Coaching</h3><ul class="chips"><li>Executive Coaching</li><li>Leadership Development</li><li>Training</li><li>Public Speaking</li><li>Life Coaching</li></ul></div>
-        <p><a class="textlink" href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">View the full profile on LinkedIn</a></p>
-      </div>
-    </div>
-  </div>
-</section>
+<article id="book">
+<h1>Book a meeting</h1>
+<p>Pick a date and time (India time). The slot is confirmed once Dr. Kumar replies.</p>
+<form id="booking">
+<label>Your name<input name="name" type="text" autocomplete="name" required></label>
+<label>Date<input name="date" type="date" required></label>
+<label>Time<input name="time" type="time" required></label>
+<label>What would you like to discuss? (optional)<textarea name="topic" rows="3"></textarea></label>
+<div class="row">
+<button class="btn primary" type="submit" value="whatsapp">Request on WhatsApp</button>
+<button class="btn" type="submit" value="calendar">Add to Google Calendar</button>
+</div>
+</form>
+<h2>Or reach me directly</h2>
+<p>Email: <a href="mailto:ajay@automationlabs.online">ajay@automationlabs.online</a><br>Call: <a href="tel:+919591377442">+91&nbsp;95913&nbsp;77442</a><br>WhatsApp: <a href="https://wa.me/919591377442" target="_blank" rel="noopener">Start a chat</a><br>LinkedIn: <a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">aolajaykumar</a></p>
+<p class="next"><a href="#intros">Next: SWIPE INTRODUCTIONS →</a></p>
+</article>
 
-<section class="band dark contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="reveal">
-      <div class="head">
-        <p class="kicker">Contact</p>
-        <h2>Let's <span class="grad">connect</span></h2>
-        <p>Email <a href="mailto:ajay@automationlabs.online">ajay@automationlabs.online</a>, or call or WhatsApp <a href="tel:+919591377442">+91&nbsp;95913&nbsp;77442</a>.</p>
-      </div>
-      <div class="btns" id="links"></div>
-    </div>
-    <form class="book reveal" id="book">
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Book a meeting</h3>
-      <p>Pick a date and time (India time). The slot is confirmed once Dr. Kumar replies.</p>
-      <label>Your name<input name="name" type="text" autocomplete="name" required></label>
-      <div class="row">
-        <label>Date<input name="date" type="date" required></label>
-        <label>Time<input name="time" type="time" required></label>
-      </div>
-      <label>What would you like to discuss? (optional)<textarea name="topic" rows="2"></textarea></label>
-      <div class="btns">
-        <button class="btn main" type="submit" value="whatsapp">Request on WhatsApp</button>
-        <button class="btn" type="submit" value="calendar">Add to Google Calendar</button>
-      </div>
-    </form>
-  </div>
-</section>
+<article id="intros">
+<h1>Copy. Paste. Introduce.</h1>
+<p class="subtitle">Ready blurbs you can drop into an email or text.</p>
+<h3>1. For a business owner</h3>
+<pre id="intro0">Dr. Kumar, meet [NAME].
+[NAME] runs [COMPANY] and wants to improve how the business runs.
 
+[NAME], Dr. Ajay Kumar is the Founder &amp; CEO of AI Automation Labs and helps businesses drive digital transformation with AI, Automation &amp; Connected Systems.
+
+I'll let you two take it from here.</pre>
+<p><button class="btn" type="button" data-copy="intro0">Copy</button></p>
+<h3>2. For automation or software work</h3>
+<pre id="intro1">Dr. Kumar, meet [NAME].
+[NAME] runs [COMPANY] and is looking at automation, CRM or ERP, or connecting existing systems.
+
+[NAME], you can see what AI Automation Labs does at automationlabs.online.
+
+I thought you two should talk.</pre>
+<p><button class="btn" type="button" data-copy="intro1">Copy</button></p>
+<h3>3. Not sure where they fit</h3>
+<pre id="intro2">Dr. Kumar, meet [NAME].
+I thought the two of you should know each other.
+
+[NAME], Dr. Ajay Kumar is the Founder &amp; CEO of AI Automation Labs.
+
+I'll let you take it from here.</pre>
+<p><button class="btn" type="button" data-copy="intro2">Copy</button></p>
+
+</article>
 </main>
-
-<footer><div class="wrap"><span>© <span id="year"></span> AI Automation Labs · Dr. Ajay Kumar</span><a href="#top">Back to top ↑</a></div></footer>
+</div>
 
 <script>
 document.documentElement.classList.add("js");
-
-// Add Dr. Kumar's confirmed details here.
-const PHOTO = "";  // e.g. "images/ajay.jpg" once the photo is in the images folder
-const CONTACT = {
-  email: "ajay@automationlabs.online",
-  phone: "+919591377442",
-  whatsapp: "919591377442",  // country code + number, digits only
-  linkedin: "https://www.linkedin.com/in/aolajaykumar/",
-  website: "https://automationlabs.online/",
-  booking: ""  // paste the Calendly or other booking URL here
+const nav = document.getElementById("tabs");
+const toggle = document.querySelector(".toggle");
+const pages = [...document.querySelectorAll("article")];
+const setMenu = open => {
+  nav.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open);
 };
 
-if (PHOTO) {
-  const img = new Image();
-  img.alt = "Dr. Ajay Kumar";
-  img.src = PHOTO;
-  img.onload = () => document.getElementById("photo").replaceChildren(img);
-}
+// one tab at a time, chosen by the address (#services, #book, ...)
+const showTab = () => {
+  // links to the earlier one-page design still open the right tab
+  const earlier = { "#contact": "#book", "#experience": "#about", "#work": "#workflows" };
+  const hash = earlier[location.hash] || location.hash;
+  const page = pages.find(p => "#" + p.id === hash) || pages[0];
+  pages.forEach(p => p.classList.toggle("act", p === page));
+  nav.querySelectorAll("a").forEach(a => a.classList.toggle("act", a.hash === "#" + page.id));
+  setMenu(false);
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", showTab);
+addEventListener("load", showTab);
+showTab();
 
-// Booking: with CONTACT.booking set, the form is replaced by that calendar link.
-const form = document.getElementById("book");
+toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+
+const copy = async (text, button, label) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied ✓";
+  } catch {
+    prompt("Copy this:", text);
+  }
+  setTimeout(() => button.textContent = label, 2000);
+};
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", () => copy(document.getElementById(button.dataset.copy).textContent, button, "Copy"));
+});
+const share = document.getElementById("share");
+share.addEventListener("click", () => {
+  if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
+  else copy(location.href, share, "Share");
+});
+
+const form = document.getElementById("booking");
 const today = new Date();
 form.elements.date.min = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, "0")).join("-");
 form.addEventListener("submit", event => {
@@ -634,76 +388,15 @@ form.addEventListener("submit", event => {
       text: "Meeting: " + name.trim() + " and Dr. Ajay Kumar",
       dates: stamp(start) + "/" + stamp(new Date(start.getTime() + 30 * 60000)),
       ctz: "Asia/Kolkata",
-      add: CONTACT.email,
-      details: "Requested from Dr. Ajay Kumar's portfolio." + about
+      add: "ajay@automationlabs.online",
+      details: "Requested from Dr. Ajay Kumar's connection guide." + about
     });
   } else {
     const message = "Hello Dr. Kumar, I am " + name.trim() + ". I would like to book a meeting on " + date + " at " + time + " (IST)." + about;
-    url = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(message);
+    url = "https://wa.me/919591377442?text=" + encodeURIComponent(message);
   }
   window.open(url, "_blank", "noopener");
 });
-if (CONTACT.booking) {
-  form.hidden = true;
-  document.querySelectorAll('a[href="#book"]').forEach(a => a.href = CONTACT.booking);
-}
-
-const links = document.getElementById("links");
-[
-  ["Book a meeting", "calendar", CONTACT.booking, "main"],
-  ["WhatsApp", "chat", CONTACT.whatsapp && "https://wa.me/" + CONTACT.whatsapp, "wa"],
-  ["Email", "mail", CONTACT.email && "mailto:" + CONTACT.email, "main"],
-  ["Call", "phone", CONTACT.phone && "tel:" + CONTACT.phone, "glass"],
-  ["LinkedIn", "linkedin", CONTACT.linkedin, "glass"],
-  ["Company website", "globe", CONTACT.website, "glass"]
-].filter(item => item[2]).forEach(([label, icon, url, style]) => {
-  const a = document.createElement("a");
-  a.className = "btn " + style;
-  a.href = url;
-  a.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-' + icon + '"></use></svg>';
-  a.append(label);
-  if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
-  links.appendChild(a);
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const menu = document.querySelector(".menu");
-const nav = document.getElementById("nav");
-const setMenu = open => {
-  nav.classList.toggle("open", open);
-  menu.setAttribute("aria-expanded", open);
-};
-menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-nav.addEventListener("click", event => { if (event.target.tagName === "A") setMenu(false); });
-
-// cards in the same group appear one after another
-document.querySelectorAll(".reveal").forEach(el => {
-  const order = [...el.parentElement.children].filter(c => c.classList.contains("reveal")).indexOf(el);
-  el.style.setProperty("--d", (order % 4) * 90 + "ms");
-});
-
-const progress = document.querySelector(".progress");
-const showProgress = () => {
-  const room = document.documentElement.scrollHeight - innerHeight;
-  progress.style.transform = "scaleX(" + (room > 0 ? Math.min(scrollY / room, 1) : 0) + ")";
-};
-addEventListener("scroll", showProgress, { passive: true });
-showProgress();
-
-if ("IntersectionObserver" in window) {
-  const show = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add("in"); show.unobserve(entry.target); }
-  }), { rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal").forEach(el => show.observe(el));
-
-  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) nav.querySelectorAll("a").forEach(a => a.classList.toggle("act", a.hash === "#" + entry.target.id));
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
-} else {
-  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-}
 </script>
 </body>
 </html>
