@@ -10,16 +10,16 @@
 <meta property="og:description" content="Dr. Ajay Kumar, Founder &amp; CEO of AI Automation Labs. Helping businesses drive digital transformation with AI, Automation &amp; Connected Systems.">
 <meta property="og:url" content="https://ajay-portfolio-eight-gules.vercel.app/">
 <meta property="og:site_name" content="AI Automation Labs">
-<meta property="og:image" content="https://ajay-portfolio-eight-gules.vercel.app/images/company-logo.webp">
-<meta property="og:image:type" content="image/webp">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="AI Automation Labs logo">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ajay-portfolio-eight-gules.vercel.app/images/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dr. Ajay Kumar, Founder &amp; CEO, AI Automation Labs">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dr. Ajay Kumar | Founder &amp; CEO, AI Automation Labs">
 <meta name="twitter:description" content="Dr. Ajay Kumar, Founder &amp; CEO of AI Automation Labs. Helping businesses drive digital transformation with AI, Automation &amp; Connected Systems.">
-<meta name="twitter:image" content="https://ajay-portfolio-eight-gules.vercel.app/images/company-logo.webp">
-<meta name="twitter:image:alt" content="AI Automation Labs logo">
+<meta name="twitter:image" content="https://ajay-portfolio-eight-gules.vercel.app/images/share-card.png">
+<meta name="twitter:image:alt" content="Dr. Ajay Kumar, Founder &amp; CEO, AI Automation Labs">
 <link rel="canonical" href="https://ajay-portfolio-eight-gules.vercel.app/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dr. Ajay Kumar","jobTitle":"Founder & CEO","worksFor":{"@type":"Organization","name":"AI Automation Labs","url":"https://automationlabs.online/"},"alumniOf":"R. V. College of Engineering, Bangalore","email":"ajay@automationlabs.online","telephone":"+919591377442","sameAs":["https://www.linkedin.com/in/aolajaykumar/"]}</script>
 <link rel="icon" type="image/webp" href="images/company-logo.webp">
@@ -459,6 +459,21 @@ nav a.act,nav a.act:hover{background:linear-gradient(100deg,color-mix(in srgb,va
 @media (max-width:600px){.pager a{justify-self:stretch;justify-content:center;text-align:center;min-height:56px;padding:10px 14px;border-radius:16px;font-size:12.5px}}
 .pager a{display:flex;align-items:center}
 @media (max-width:600px){.pager .nextlink{text-align:center}}
+.lt:has(+:required)::after{content:" *";color:#c0264b}
+.note{margin:0;font-size:13px;color:#6b7690}
+.note b{color:#c0264b}
+input[aria-invalid="true"]{border-color:#c0264b;background:#fff6f8}
+.error{color:#b0214a;font-size:13px;font-weight:700}
+.error:empty,.status:empty{display:none}
+.status{margin:0;padding:14px 18px;border-radius:12px;font-size:14px;font-weight:600}
+.status.ok{border:1px solid #9fdcc9;background:#e9fbf4;color:#0a5c49}
+.status.bad{border:1px solid #f4b8c6;background:#fff0f3;color:#97193a}
+@media print{.note,.status{display:none}}
+/* photo */
+.who{display:block;object-fit:cover;width:132px;height:132px;border:5px solid #fff;background:#fff}
+@media (min-width:1100px){#start .hero{padding-right:270px}.who{right:40px;width:200px;height:200px;margin:-100px 0 0}}
+@media (max-width:600px){.who{width:150px;height:150px;margin:0 auto 20px}}
+@media (max-width:1099px){.who{position:relative;z-index:1}}
 </style>
 </head>
 <body>
@@ -492,7 +507,7 @@ nav a.act,nav a.act:hover{background:linear-gradient(100deg,color-mix(in srgb,va
 <main>
 <article id="start">
 <div class="hero">
-<div class="who" aria-hidden="true">AK</div>
+<img class="who" src="images/ajay.jpg" alt="Dr. Ajay Kumar speaking into a microphone" width="640" height="640">
 <h1>The Dr. Ajay Kumar Connection Guide</h1>
 <p class="subtitle">Know a business owner who should meet me? Start here.</p>
 <div class="tags"><span>AI</span><span>Automation</span><span>Connected Systems</span><span>Greater Bengaluru Area</span></div>
@@ -708,16 +723,18 @@ nav a.act,nav a.act:hover{background:linear-gradient(100deg,color-mix(in srgb,va
 <p>Pick a date and time (India time). The slot is confirmed once Dr. Kumar replies.</p>
 </div>
 <form id="booking">
-<label>Your name<input name="name" type="text" autocomplete="name" required></label>
+<p class="note">Fields marked <b>*</b> are required.</p>
+<label><span class="lt">Your name</span><input name="name" type="text" autocomplete="name" required></label>
 <div class="two-fields">
-<label>Date<input name="date" type="date" required></label>
-<label>Time<input name="time" type="time" required></label>
+<label><span class="lt">Date</span><input name="date" type="date" required></label>
+<label><span class="lt">Time</span><input name="time" type="time" required></label>
 </div>
-<label>What would you like to discuss? (optional)<textarea name="topic" rows="3"></textarea></label>
+<label><span class="lt">What would you like to discuss? (optional)</span><textarea name="topic" rows="3"></textarea></label>
 <div class="row">
 <button class="btn primary" type="submit" value="whatsapp">Request on WhatsApp</button>
 <button class="btn" type="submit" value="calendar">Add to Google Calendar</button>
 </div>
+<p class="status" role="status"></p>
 </form>
 <h2>Or reach me directly</h2>
 <p>Email: <a href="mailto:ajay@automationlabs.online">ajay@automationlabs.online</a><br>Call: <a href="tel:+919591377442">+91&nbsp;95913&nbsp;77442</a><br>WhatsApp: <a href="https://wa.me/919591377442" target="_blank" rel="noopener">Start a chat</a><br>LinkedIn: <a href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">aolajaykumar</a></p>
@@ -817,8 +834,49 @@ document.querySelectorAll("[data-copy]").forEach(button => {
 const form = document.getElementById("booking");
 const today = new Date();
 form.elements.date.min = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+const status = form.querySelector(".status");
+const say = (kind, text, url) => {
+  status.className = "status " + kind;
+  status.textContent = text;
+  if (!url) return;
+  const again = document.createElement("a");
+  again.href = url;
+  again.target = "_blank";
+  again.rel = "noopener";
+  again.textContent = "Open it again";
+  status.append(" ", again);
+};
+const messages = { name: "Please enter your name.", date: "Please choose a date, today or later.", time: "Please choose a time." };
+const required = [...form.querySelectorAll("[required]")];
+required.forEach(field => {
+  const error = document.createElement("span");
+  error.className = "error";
+  error.id = "error-" + field.name;
+  field.after(error);
+  field.setAttribute("aria-describedby", error.id);
+});
+const check = field => {
+  let message = field.value.trim() && field.validity.valid ? "" : messages[field.name];
+  const { date, time } = form.elements;
+  if (!message && field === time && date.value && date.validity.valid && new Date(date.value + "T" + time.value + ":00+05:30") < new Date()) message = "That time has already passed in India.";
+  field.setAttribute("aria-invalid", Boolean(message));
+  document.getElementById("error-" + field.name).textContent = message;
+  return !message;
+};
+form.addEventListener("input", event => {
+  if (event.target.getAttribute("aria-invalid") === "true") check(event.target);
+  status.className = "status";
+  status.textContent = "";
+});
+form.noValidate = true;
 form.addEventListener("submit", event => {
   event.preventDefault();
+  const invalid = required.filter(field => !check(field));
+  if (invalid.length) {
+    say("bad", "Please fix the highlighted fields.");
+    invalid[0].focus();
+    return;
+  }
   const { name, date, time, topic } = Object.fromEntries(new FormData(form));
   const about = topic.trim() ? " Topic: " + topic.trim() : "";
   let url;
@@ -838,6 +896,9 @@ form.addEventListener("submit", event => {
     url = "https://wa.me/919591377442?text=" + encodeURIComponent(message);
   }
   window.open(url, "_blank", "noopener");
+  say("ok", event.submitter && event.submitter.value === "calendar"
+    ? "Google Calendar should open in a new tab. Save the event to send the invite."
+    : "WhatsApp should open in a new tab. Press send there to complete your request.", url);
 });
 </script>
 </body>
