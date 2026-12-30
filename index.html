@@ -290,6 +290,44 @@ section.band{padding:72px 0}
   .book{padding:20px}
   .contact .btns#links .btn{flex:1 1 calc(50% - 8px);justify-content:center;padding:11px 10px}
 }
+
+/* motion: only for visitors who have not asked to reduce it */
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--royal);transform:scaleX(0);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{transform:none;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .js .reveal.in{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+  .hero .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero .wrap>div:first-child>:nth-child(2){animation-delay:.1s}
+  .hero .wrap>div:first-child>:nth-child(3){animation-delay:.2s}
+  .hero .wrap>div:first-child>:nth-child(4){animation-delay:.3s}
+  .hero .wrap>div:first-child>:nth-child(5){animation-delay:.4s}
+  .hero .wrap>div:first-child>:nth-child(6){animation-delay:.5s}
+  .portrait{animation:zoom 1s cubic-bezier(.2,.7,.2,1) .2s backwards}
+  .hero::before{animation:drift 18s linear infinite}
+  .pill i{animation:pulse 2.4s ease-out infinite}
+  .js .head.in .kicker::before,.js .reveal.in .head .kicker::before{animation:grow .8s ease .25s backwards}
+  .js .steps li{opacity:0}
+  .js .reveal.in .steps li{opacity:1;animation:rise .5s ease backwards}
+  .js .reveal.in .steps li:nth-child(1){animation-delay:.25s}
+  .js .reveal.in .steps li:nth-child(2){animation-delay:.37s}
+  .js .reveal.in .steps li:nth-child(3){animation-delay:.49s}
+  .js .reveal.in .steps li:nth-child(4){animation-delay:.61s}
+  .js .reveal.in .steps li:nth-child(5){animation-delay:.73s}
+  .badge .ico{transition:transform .3s}
+  .card:hover .badge .ico{transform:scale(1.18) rotate(-6deg)}
+  .chips li{transition:transform .2s,border-color .2s}
+  .chips li:hover{transform:translateY(-2px);border-color:var(--royal)}
+  .panel li{transition:padding-left .2s,color .2s}
+  .panel li:hover{padding-left:8px;color:var(--royal)}
+  .btn{position:relative;overflow:hidden}
+  .btn.main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+  .btn.main:hover::after{left:130%;transition:left .6s ease}
+}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}}
+@keyframes grow{from{width:0}}
+@keyframes drift{to{background-position:28px 56px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,176,255,.7)}100%{box-shadow:0 0 0 10px rgba(143,176,255,0)}}
 </style>
 </head>
 <body>
@@ -347,6 +385,7 @@ section.band{padding:72px 0}
       <a href="#contact">Contact</a>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="top">
@@ -637,6 +676,20 @@ const setMenu = open => {
 };
 menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 nav.addEventListener("click", event => { if (event.target.tagName === "A") setMenu(false); });
+
+// cards in the same group appear one after another
+document.querySelectorAll(".reveal").forEach(el => {
+  const order = [...el.parentElement.children].filter(c => c.classList.contains("reveal")).indexOf(el);
+  el.style.setProperty("--d", (order % 4) * 90 + "ms");
+});
+
+const progress = document.querySelector(".progress");
+const showProgress = () => {
+  const room = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = "scaleX(" + (room > 0 ? Math.min(scrollY / room, 1) : 0) + ")";
+};
+addEventListener("scroll", showProgress, { passive: true });
+showProgress();
 
 if ("IntersectionObserver" in window) {
   const show = new IntersectionObserver(entries => entries.forEach(entry => {
