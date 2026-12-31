@@ -544,7 +544,7 @@ header .menubar a[href]:not([href="#book"]):hover{color:#3550b8;text-decoration:
 }
 /* booking template */
 .booker,#booking-steps{display:grid;gap:14px;max-width:560px}
-.booker [hidden]{display:none}
+.booker [hidden]{display:none!important}
 .booker h3{margin:8px 0 0}
 .demo{margin:0;padding:10px 14px;border:1px dashed #c9a24b;border-radius:10px;background:#fff9ea;font-size:14px}
 .cal{padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:#fbfcfe}
@@ -831,21 +831,22 @@ header .menubar a[href]:not([href="#book"]):hover{color:#3550b8;text-decoration:
 <h3>3. Your details</h3>
 <form id="booking">
 <p class="note" id="chosen">No date and time selected yet.</p>
-<label><span class="lt">Name</span><input name="name" type="text" autocomplete="name" required></label>
+<label><span class="lt">Name</span><input name="name" type="text" autocomplete="name" maxlength="80" required><span class="error" id="error-name"></span></label>
 <div class="two-fields">
-<label><span class="lt">Email</span><input name="email" type="email" autocomplete="email" required></label>
-<label><span class="lt">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+<label><span class="lt">Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required><span class="error" id="error-email"></span></label>
+<label><span class="lt">Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="25" required><span class="error" id="error-phone"></span></label>
 </div>
-<label><span class="lt">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
-<div class="row"><button class="btn primary" type="submit">Request meeting</button></div>
+<label><span class="lt">Message (optional)</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+<div class="row"><button class="btn primary" type="submit">Send request on WhatsApp</button></div>
 <p class="status" role="status"></p>
 </form>
 </div>
 <div class="done" id="booking-done" tabindex="-1" hidden>
 <h2>Your meeting details</h2>
-<p><b>This is a preview. The meeting is not booked yet.</b></p>
+<p class="status" id="wa-result" role="status"></p>
+<p><b>The meeting is not booked yet.</b> Dr. Kumar will confirm it after receiving your message.</p>
 <dl id="summary"></dl>
-<div class="row"><a class="btn primary" id="send-whatsapp" href="https://wa.me/919591377442" target="_blank" rel="noopener">Send request on WhatsApp</a><button class="btn" type="button" id="book-again">Choose another time</button></div>
+<div class="row"><a class="btn primary" id="send-whatsapp" href="https://wa.me/919591377442" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn" type="button" id="book-again">Choose another time</button></div>
 </div>
 </div>
 <h2>Or reach me directly</h2>
@@ -976,14 +977,16 @@ const showChosen = () => {
 };
 const press = (box, button) => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
 
+const hasPassed = (day, at) => new Date(day + "T" + at + ":00+05:30") <= new Date();
+
 const drawSlots = async () => {
   const chosen = date;
   const slots = await getSlots(chosen);
   if (chosen !== date) return;
   byId("slot-note").textContent = showDate(date) + " (IST)";
   byId("slots").replaceChildren(...slots.map(slot => {
-    const button = make("button", "", { type: "button", className: "slot", disabled: !slot.available });
-    button.append(make("b", showTime(slot.time)), make("span", slot.available ? "Available" : "Unavailable"));
+    const button = make("button", "", { type: "button", className: "slot", disabled: !slot.available || hasPassed(chosen, slot.time) });
+    button.append(make("b", showTime(slot.time)), make("span", hasPassed(chosen, slot.time) ? "Passed" : slot.available ? "Available" : "Unavailable"));
     button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => { time = slot.time; press(byId("slots"), button); showChosen(); });
     return button;
@@ -1012,17 +1015,79 @@ document.querySelectorAll("[data-move]").forEach(button => button.addEventListen
   drawCalendar();
 }));
 
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!time) { status.className = "status bad"; status.textContent = "Please choose a date and a time first."; return; }
-  const booking = await submitBooking({ date, time, ...Object.fromEntries(new FormData(form)) });
-  const rows = { Date: showDate(booking.date), Time: showTime(booking.time) + " IST", Name: booking.name, Email: booking.email, Phone: booking.phone, Message: booking.message || "None" };
-  byId("summary").replaceChildren(...Object.entries(rows).flatMap(([label, value]) => [make("dt", label), make("dd", value)]));
-  byId("send-whatsapp").href = "https://wa.me/919591377442?text=" + encodeURIComponent("Hello Dr. Kumar, I am " + booking.name + ". I would like to request a meeting on " + rows.Date + " at " + rows.Time + ". Email: " + booking.email + ", phone: " + booking.phone + "." + (booking.message ? " " + booking.message : ""));
-  byId("booking-steps").hidden = true;
-  byId("booking-done").hidden = false;
-  byId("booking-done").focus();
+const button = form.querySelector("[type=submit]");
+const rules = {
+  name: value => value.length >= 2 || "Please enter your name.",
+  email: value => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value) || "Please enter a valid email address.",
+  phone: value => (/^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""))) || "Please enter a valid phone number."
+};
+const fail = text => {
+  status.className = "status bad";
+  status.textContent = text;
+  status.scrollIntoView({ block: "center" });
+};
+const mark = (name, message) => {
+  const field = form.elements[name];
+  field.setAttribute("aria-invalid", Boolean(message));
+  field.setAttribute("aria-describedby", "error-" + name);
+  byId("error-" + name).textContent = message;
+};
+form.addEventListener("input", event => {
+  if (event.target.getAttribute("aria-invalid") === "true") mark(event.target.name, "");
+  status.className = "status";
+  status.textContent = "";
 });
+
+let sending = false, sentAt = 0;
+// the second click of a double click must not hit whatever moved under the pointer
+document.addEventListener("click", event => {
+  if (event.detail > 1 && Date.now() - sentAt < 1000) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+const send = async () => {
+  if (sending) return;
+  const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+  let first;
+  for (const [name, rule] of Object.entries(rules)) {
+    const result = rule(values[name]);
+    mark(name, result === true ? "" : result);
+    if (result !== true) first = first || form.elements[name];
+  }
+  if (!time) return fail("Please choose a date and a time first.");
+  if (hasPassed(date, time)) { time = ""; showChosen(); drawSlots(); return fail("That time has passed. Please choose another."); }
+  if (first) { fail("Please fix the highlighted fields."); first.focus(); return; }
+
+  sending = true;
+  sentAt = Date.now();
+  button.disabled = true;
+  try {
+    const when = showDate(date) + " at " + showTime(time) + " IST";
+    const url = "https://wa.me/919591377442?text=" + encodeURIComponent("Hello Dr. Kumar, I am " + values.name + ". I would like to request a meeting on " + when + ". Email: " + values.email + ", phone: " + values.phone + "." + (values.message ? " " + values.message : ""));
+    // opened straight from the click, otherwise browsers block the new tab
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    const booking = await submitBooking({ date, time, ...values });
+    const rows = { Date: showDate(booking.date), Time: showTime(booking.time) + " IST", Name: booking.name, Email: booking.email, Phone: booking.phone, Message: booking.message || "None" };
+    byId("summary").replaceChildren(...Object.entries(rows).flatMap(([label, value]) => [make("dt", label), make("dd", value)]));
+    byId("send-whatsapp").href = url;
+    byId("wa-result").className = "status " + (tab ? "ok" : "bad");
+    byId("wa-result").textContent = tab
+      ? "WhatsApp is opening in a new tab. Press Send there to complete your request."
+      : "WhatsApp could not open automatically. Use the Open WhatsApp button below, or call +91 95913 77442.";
+    status.textContent = "";
+    status.className = "status";
+    byId("booking-steps").hidden = true;
+    byId("booking-done").hidden = false;
+    byId("booking-done").focus();
+  } catch (error) {
+    console.error(error);
+    fail("Something went wrong. Please call +91 95913 77442 or email ajay@automationlabs.online.");
+  }
+  sending = false;
+  button.disabled = false;
+};
+// the click is handled directly, so it also works where a page is not allowed to submit forms
+button.addEventListener("click", event => { event.preventDefault(); send(); });
+form.addEventListener("submit", event => { event.preventDefault(); send(); });
 byId("book-again").addEventListener("click", () => {
   byId("booking-done").hidden = true;
   byId("booking-steps").hidden = false;
