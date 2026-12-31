@@ -559,7 +559,9 @@ header .menubar a[href]:not([href="#book"]):hover{color:#3550b8;text-decoration:
 .slot{display:grid;gap:2px;justify-items:center;min-height:56px;padding:8px 6px;border:1.5px solid #9fdcc9;border-radius:12px;background:#f1fbf7;color:var(--ink);font:inherit;line-height:1.3;cursor:pointer}
 .slot span{font-size:12px;font-weight:700;color:#0a6b52}
 .slot:disabled{border-color:#e1e4ee;background:#f0f1f6;color:#7a8199;cursor:not-allowed}
-.slot:disabled span{color:#97193a}
+.slot:disabled span{color:#6b7288}
+.slot.booked span{color:#97193a}
+.slot.booked b{text-decoration:line-through}
 .day[aria-pressed="true"],.slot[aria-pressed="true"]{border-color:#4f6bdc;background:#4f6bdc;color:#fff}
 .slot[aria-pressed="true"] span{color:#fff}
 .done{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fbfcfe}
@@ -818,35 +820,36 @@ header .menubar a[href]:not([href="#book"]):hover{color:#3550b8;text-decoration:
 <p>Choose a date and time (India time), then share your details.</p>
 </div>
 <div class="booker">
-<p class="demo">Preview: the times shown are examples and no booking is made yet.</p>
+<p class="demo"><b>Demo:</b> the times are examples. Nothing is booked or sent yet.</p>
 <div id="booking-steps">
 <h3>1. Choose a date</h3>
 <div class="cal">
 <div class="cal-head"><button type="button" data-move="-1" aria-label="Previous month">‹</button><b id="cal-title" aria-live="polite"></b><button type="button" data-move="1" aria-label="Next month">›</button></div>
 <div class="cal-grid" id="cal-grid"></div>
 </div>
+<p class="note" id="limit-note"></p>
 <h3>2. Choose a time</h3>
 <p class="note" id="slot-note" aria-live="polite">Select a date to see the times (IST).</p>
 <div class="slots" id="slots" role="group" aria-label="Time slots, India time"></div>
 <h3>3. Your details</h3>
 <form id="booking">
 <p class="note" id="chosen">No date and time selected yet.</p>
-<label><span class="lt">Name</span><input name="name" type="text" autocomplete="name" maxlength="80" required><span class="error" id="error-name"></span></label>
+<label><span class="lt">Full name</span><input name="name" type="text" autocomplete="name" maxlength="80" required><span class="error" id="error-name"></span></label>
 <div class="two-fields">
-<label><span class="lt">Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required><span class="error" id="error-email"></span></label>
-<label><span class="lt">Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="25" required><span class="error" id="error-phone"></span></label>
+<label><span class="lt">Email address</span><input name="email" type="email" autocomplete="email" maxlength="254" required><span class="error" id="error-email"></span></label>
+<label><span class="lt">Phone number</span><input name="phone" type="tel" autocomplete="tel" maxlength="25" required><span class="error" id="error-phone"></span></label>
 </div>
-<label><span class="lt">Message (optional)</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
-<div class="row"><button class="btn primary" type="submit">Send request on WhatsApp</button></div>
+<label><span class="lt">Meeting purpose</span><input name="purpose" type="text" maxlength="120" placeholder="e.g. Workflow automation" required><span class="error" id="error-purpose"></span></label>
+<label><span class="lt">Additional message (optional)</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+<div class="row"><button class="btn primary" type="submit">Confirm Booking</button></div>
 <p class="status" role="status"></p>
 </form>
 </div>
 <div class="done" id="booking-done" tabindex="-1" hidden>
-<h2>Your meeting details</h2>
-<p class="status" id="wa-result" role="status"></p>
-<p><b>The meeting is not booked yet.</b> Dr. Kumar will confirm it after receiving your message.</p>
+<h2 id="done-title">Booking preview</h2>
+<p class="status" id="done-note"></p>
 <dl id="summary"></dl>
-<div class="row"><a class="btn primary" id="send-whatsapp" href="https://wa.me/919591377442" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn" type="button" id="book-again">Choose another time</button></div>
+<div class="row"><button class="btn primary" type="button" id="book-again">Change details or time</button></div>
 </div>
 </div>
 <h2>Or reach me directly</h2>
@@ -907,6 +910,7 @@ I'll let you take it from here.</pre>
   <a class="btn" href="https://www.linkedin.com/in/aolajaykumar/" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
+<script src="booking-service.js"></script>
 <script>
 document.documentElement.classList.add("js");
 const nav = document.getElementById("tabs");
@@ -949,82 +953,100 @@ document.querySelectorAll("[data-copy]").forEach(button => {
 });
 
 
-// ---- Meeting booking: UI template with demo data ----
-// To connect the separate booking website later, fill in these addresses and replace
-// the two functions below. Never put an API key or secret in this page: anyone can read it.
-const BOOKING_API = { baseUrl: "", slotsPath: "", bookingPath: "" };
-
-// later: fetch the times of this date (YYYY-MM-DD) from the booking website
-const getSlots = async date => ["10:00", "10:30", "11:00", "11:30", "14:00", "14:30", "15:00", "16:00"]
-  .map((time, i) => ({ time, available: (i + Number(date.slice(8))) % 3 !== 0 }));
-// later: send { date, time, name, email, phone, message } to the booking website
-const submitBooking = async booking => ({ ...booking, confirmed: false });
-
+// ---- Calendar booking (the API side lives in booking-service.js) ----
+const service = window.BookingService;
 const byId = id => document.getElementById(id);
 const form = byId("booking");
+const button = form.querySelector("[type=submit]");
 const status = form.querySelector(".status");
 const pad = n => String(n).padStart(2, "0");
-const india = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+const indiaDate = (ms = Date.now()) => new Date(ms + 330 * 60000).toISOString().slice(0, 10);
 const showDate = date => new Date(date + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const showTime = time => { const [hour, minute] = time.split(":").map(Number); return (hour % 12 || 12) + ":" + pad(minute) + (hour < 12 ? " AM" : " PM"); };
+const hasPassed = (day, at) => new Date(day + "T" + at + ":00+05:30") <= new Date();
 const make = (tag, text, props) => Object.assign(document.createElement(tag), { textContent: text }, props);
-let month = new Date(india.slice(0, 7) + "-01T00:00:00Z"), date = "", time = "";
+const words = { available: "Available", booked: "Booked", unavailable: "Unavailable", passed: "Passed" };
+let month = new Date(indiaDate().slice(0, 7) + "-01T00:00:00Z"), date = "", time = "", request = 0, sending = false, sentAt = 0;
 
+const say = (kind, text) => { status.className = "status " + kind; status.textContent = text; };
+const fail = text => { say("bad", text); status.scrollIntoView({ block: "center" }); };
 const showChosen = () => {
   byId("chosen").textContent = time ? "Selected: " + showDate(date) + ", " + showTime(time) + " IST" : "No date and time selected yet.";
-  status.className = "status";
-  status.textContent = "";
+  say("", "");
 };
-const press = (box, button) => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
-
-const hasPassed = (day, at) => new Date(day + "T" + at + ":00+05:30") <= new Date();
+const press = (box, pressed) => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === pressed));
 
 const drawSlots = async () => {
-  const chosen = date;
-  const slots = await getSlots(chosen);
-  if (chosen !== date) return;
-  byId("slot-note").textContent = showDate(date) + " (IST)";
-  byId("slots").replaceChildren(...slots.map(slot => {
-    const button = make("button", "", { type: "button", className: "slot", disabled: !slot.available || hasPassed(chosen, slot.time) });
-    button.append(make("b", showTime(slot.time)), make("span", hasPassed(chosen, slot.time) ? "Passed" : slot.available ? "Available" : "Unavailable"));
-    button.setAttribute("aria-pressed", "false");
-    button.addEventListener("click", () => { time = slot.time; press(byId("slots"), button); showChosen(); });
-    return button;
-  }));
+  const day = date, mine = ++request, box = byId("slots"), note = byId("slot-note");
+  if (!day) return;
+  note.textContent = "Loading times…";
+  box.replaceChildren();
+  try {
+    const slots = await service.getAvailableSlots(day);
+    if (mine !== request) return;
+    if (time && !slots.some(s => s.time === time && s.status === "available" && !hasPassed(day, time))) { time = ""; showChosen(); }
+    box.replaceChildren(...slots.map(slot => {
+      const state = hasPassed(day, slot.time) ? "passed" : slot.status;
+      const item = make("button", "", { type: "button", className: "slot " + state, disabled: state !== "available" });
+      item.append(make("b", showTime(slot.time)), make("span", words[state] || "Unavailable"));
+      item.setAttribute("aria-pressed", slot.time === time);
+      item.addEventListener("click", () => {
+        if (hasPassed(day, slot.time)) { drawSlots(); return; }
+        time = slot.time;
+        press(box, item);
+        showChosen();
+      });
+      return item;
+    }));
+    note.textContent = slots.some(s => s.status === "available" && !hasPassed(day, s.time))
+      ? showDate(day) + " (IST)" : "No free times on " + showDate(day) + ". Please choose another date.";
+  } catch (error) {
+    if (mine !== request) return;
+    console.error(error);
+    time = "";
+    showChosen();
+    note.textContent = "The times could not be loaded. Tap the date to try again, or contact us below.";
+  }
 };
 
 const drawCalendar = () => {
-  const year = month.getUTCFullYear(), m = month.getUTCMonth();
+  const today = indiaDate(), last = indiaDate(Date.now() + service.config.daysAhead * 86400000);
+  const year = month.getUTCFullYear(), m = month.getUTCMonth(), shown = month.toISOString().slice(0, 7);
   byId("cal-title").textContent = month.toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
-  document.querySelector('[data-move="-1"]').disabled = month.toISOString().slice(0, 7) <= india.slice(0, 7);
+  byId("limit-note").textContent = "You can choose a date up to " + service.config.daysAhead + " days ahead. Sundays are closed.";
+  document.querySelector('[data-move="-1"]').disabled = shown <= today.slice(0, 7);
+  document.querySelector('[data-move="1"]').disabled = shown >= last.slice(0, 7);
   const cells = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => make("i", day));
   for (let i = (month.getUTCDay() + 6) % 7; i > 0; i--) cells.push(make("i", ""));
   for (let day = 1; day <= new Date(Date.UTC(year, m + 1, 0)).getUTCDate(); day++) {
     const value = year + "-" + pad(m + 1) + "-" + pad(day);
-    const open = value >= india && new Date(value + "T00:00:00Z").getUTCDay() !== 0;
-    const button = make("button", day, { type: "button", className: "day", disabled: !open });
-    button.setAttribute("aria-label", showDate(value) + (open ? "" : ", not available"));
-    button.setAttribute("aria-pressed", value === date);
-    button.addEventListener("click", () => { date = value; time = ""; press(byId("cal-grid"), button); showChosen(); drawSlots(); });
-    cells.push(button);
+    const open = value >= today && value <= last && new Date(value + "T00:00:00Z").getUTCDay() !== 0;
+    const item = make("button", day, { type: "button", className: "day", disabled: !open });
+    item.setAttribute("aria-label", showDate(value) + (open ? "" : ", not available"));
+    item.setAttribute("aria-pressed", value === date);
+    item.addEventListener("click", async () => {
+      date = value;
+      time = "";
+      press(byId("cal-grid"), item);
+      showChosen();
+      await drawSlots();
+      // on small screens the times are below the calendar
+      if (innerWidth <= 600) byId("slot-note").scrollIntoView({ block: "center" });
+    });
+    cells.push(item);
   }
   byId("cal-grid").replaceChildren(...cells);
 };
-document.querySelectorAll("[data-move]").forEach(button => button.addEventListener("click", () => {
-  month.setUTCMonth(month.getUTCMonth() + Number(button.dataset.move));
+document.querySelectorAll("[data-move]").forEach(arrow => arrow.addEventListener("click", () => {
+  month.setUTCMonth(month.getUTCMonth() + Number(arrow.dataset.move));
   drawCalendar();
 }));
 
-const button = form.querySelector("[type=submit]");
 const rules = {
-  name: value => value.length >= 2 || "Please enter your name.",
+  name: value => value.length >= 2 || "Please enter your full name.",
   email: value => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value) || "Please enter a valid email address.",
-  phone: value => (/^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""))) || "Please enter a valid phone number."
-};
-const fail = text => {
-  status.className = "status bad";
-  status.textContent = text;
-  status.scrollIntoView({ block: "center" });
+  phone: value => (/^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""))) || "Please enter a valid phone number.",
+  purpose: value => value.length >= 3 || "Please tell us the purpose of the meeting."
 };
 const mark = (name, message) => {
   const field = form.elements[name];
@@ -1034,16 +1056,25 @@ const mark = (name, message) => {
 };
 form.addEventListener("input", event => {
   if (event.target.getAttribute("aria-invalid") === "true") mark(event.target.name, "");
-  status.className = "status";
-  status.textContent = "";
+  say("", "");
 });
 
-let sending = false, sentAt = 0;
-// the second click of a double click must not hit whatever moved under the pointer
-document.addEventListener("click", event => {
-  if (event.detail > 1 && Date.now() - sentAt < 1000) { event.preventDefault(); event.stopPropagation(); }
-}, true);
-const send = async () => {
+const showResult = (details, result) => {
+  const titles = { confirmed: "Booking confirmed", pending: "Booking request received" };
+  const saved = Boolean(titles[result.status]);
+  byId("done-title").textContent = saved ? titles[result.status] : "Booking preview (Demo)";
+  byId("done-note").className = "status " + (saved ? "ok" : "bad");
+  byId("done-note").textContent = saved
+    ? "Reference: " + result.reference
+    : "This meeting is NOT booked and your details have not been sent. Online booking is not connected yet. To arrange a meeting, please use the contacts below.";
+  const rows = { Date: showDate(details.date), Time: showTime(details.time) + " IST", Name: details.name, Email: details.email, Phone: details.phone, Purpose: details.purpose, Message: details.message || "None" };
+  byId("summary").replaceChildren(...Object.entries(rows).flatMap(([label, value]) => [make("dt", label), make("dd", value)]));
+  byId("booking-steps").hidden = true;
+  byId("booking-done").hidden = false;
+  byId("booking-done").focus();
+};
+
+const confirmBooking = async () => {
   if (sending) return;
   const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
   let first;
@@ -1059,39 +1090,32 @@ const send = async () => {
   sending = true;
   sentAt = Date.now();
   button.disabled = true;
+  say("ok", "Please wait…");
+  const details = { date, time, ...values };
   try {
-    const when = showDate(date) + " at " + showTime(time) + " IST";
-    const url = "https://wa.me/919591377442?text=" + encodeURIComponent("Hello Dr. Kumar, I am " + values.name + ". I would like to request a meeting on " + when + ". Email: " + values.email + ", phone: " + values.phone + "." + (values.message ? " " + values.message : ""));
-    // opened straight from the click, otherwise browsers block the new tab
-    const tab = window.open(url, "_blank");
-    if (tab) tab.opener = null;
-    const booking = await submitBooking({ date, time, ...values });
-    const rows = { Date: showDate(booking.date), Time: showTime(booking.time) + " IST", Name: booking.name, Email: booking.email, Phone: booking.phone, Message: booking.message || "None" };
-    byId("summary").replaceChildren(...Object.entries(rows).flatMap(([label, value]) => [make("dt", label), make("dd", value)]));
-    byId("send-whatsapp").href = url;
-    byId("wa-result").className = "status " + (tab ? "ok" : "bad");
-    byId("wa-result").textContent = tab
-      ? "WhatsApp is opening in a new tab. Press Send there to complete your request."
-      : "WhatsApp could not open automatically. Use the Open WhatsApp button below, or call +91 95913 77442.";
-    status.textContent = "";
-    status.className = "status";
-    byId("booking-steps").hidden = true;
-    byId("booking-done").hidden = false;
-    byId("booking-done").focus();
+    const result = await service.createBooking(details);
+    say("", "");
+    showResult(details, result);
   } catch (error) {
     console.error(error);
-    fail("Something went wrong. Please call +91 95913 77442 or email ajay@automationlabs.online.");
+    if (error.code === "taken") { time = ""; showChosen(); drawSlots(); fail("That time has just been taken. Please choose another."); }
+    else fail("The booking could not be completed. Please contact us below.");
   }
   sending = false;
   button.disabled = false;
 };
-// the click is handled directly, so it also works where a page is not allowed to submit forms
-button.addEventListener("click", event => { event.preventDefault(); send(); });
-form.addEventListener("submit", event => { event.preventDefault(); send(); });
+// the second click of a double click must not hit whatever moved under the pointer
+document.addEventListener("click", event => {
+  if (event.detail > 1 && Date.now() - sentAt < 1000) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+button.addEventListener("click", event => { event.preventDefault(); confirmBooking(); });
+form.addEventListener("submit", event => { event.preventDefault(); confirmBooking(); });
 byId("book-again").addEventListener("click", () => {
   byId("booking-done").hidden = true;
   byId("booking-steps").hidden = false;
 });
+// times pass while the page is open
+addEventListener("focus", () => { drawCalendar(); drawSlots(); });
 drawCalendar();
 </script>
 </body>
